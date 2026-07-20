@@ -171,7 +171,7 @@ export default function HistoryExplorer({
   // Desktop (md+) ignores this and always shows the side column.
   const [sheetOpen, setSheetOpen] = useState(false);
   const [activePreset, setActivePreset] = useState<string>("Year 1500");
-  // map "play": autoplay sweeps the playhead across the band (looping); scrubbing =
+  // map "play": autoplay sweeps the playhead across the band once; scrubbing =
   // the user dragging the band. Either counts as "moving" → the map animates threads.
   const [playing, setPlaying] = useState(false);
   const [scrubbing, setScrubbing] = useState(false);
@@ -305,12 +305,16 @@ export default function HistoryExplorer({
   }, [viewport]);
   const vpAnimRef = useRef<number | null>(null);
 
-  // ── autoplay: sweep the playhead across the band's visible range, looping.
+  // ── autoplay: sweep the playhead across the band's visible range ONCE.
   //    Advancing in log-time keeps the pace even; the cursor drives the map. ──
   useEffect(() => {
     if (!playing) return;
     const st = playRef.current;
-    st.t = cursorYear != null ? yearToT(cursorYear) : viewportRef.current.t0;
+    const vp0 = viewportRef.current;
+    // start from the current playhead, but if it's already at/past the end,
+    // rewind to the band's start so ▶ Play always runs a full sweep.
+    const start = cursorYear != null ? yearToT(cursorYear) : vp0.t0;
+    st.t = start >= vp0.t1 - (vp0.t1 - vp0.t0) * 0.02 ? vp0.t0 : start;
     st.last = 0;
     let acc = 0;
     const step = (now: number) => {
@@ -319,7 +323,13 @@ export default function HistoryExplorer({
       st.last = now;
       const { t0, t1 } = viewportRef.current;
       st.t += ((t1 - t0) / 11) * dt; // ~11s per sweep of the visible band
-      if (st.t >= t1) st.t = t0; // loop
+      if (st.t >= t1) {
+        // reached the end: settle on the final year and stop (play once)
+        setCursorYear(tToYear(t1));
+        setRangeSel(null);
+        setPlaying(false);
+        return;
+      }
       acc += dt;
       if (acc >= 0.033) {
         // ~30fps state updates keep the re-render cost down
@@ -432,9 +442,20 @@ export default function HistoryExplorer({
   };
   // manual band drag takes over from autoplay
   const handleScrubbing = (s: boolean) => {
-    if (s) setPlaying(false);
+    if (s) {
+      setPlaying(false);
+      setSelected(null); // scrubbing takes over focus; drop any stuck selection
+    }
     setScrubbing(s);
   };
+
+  // toggle autoplay; starting play clears any lingering selection so the
+  // animated cause→effect threads aren't pinned to a stuck focused event.
+  const togglePlay = () =>
+    setPlaying((p) => {
+      if (!p) setSelected(null);
+      return !p;
+    });
 
   const onConnectionCreated = (c: Connection) => {
     setConnections((prev) => [...prev.filter((p) => p.id !== c.id), c]);
@@ -941,7 +962,7 @@ export default function HistoryExplorer({
               </button>
               {/* play: sweep the playhead across the band, animating causal threads */}
               <button
-                onClick={() => setPlaying((p) => !p)}
+                onClick={togglePlay}
                 aria-label={playing ? "Pause" : "Play through time"}
                 title={playing ? "Pause" : "Play through time — watch cause & effect unfold"}
                 className={`press absolute bottom-3 left-4 z-20 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
