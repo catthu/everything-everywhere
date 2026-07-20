@@ -152,6 +152,9 @@ export default function Timeline({
   // plain drag sweeps out a time range (x0→x1); Shift+drag pans instead.
   // On touch, drag PANS by default — the "▭ Select" chip arms a one-shot brush.
   const brush = useRef({ active: false, x0: 0, x1: 0, moved: false });
+  // a tap in the lane-label gutter toggles polity expansion — tracked separately
+  // from panning so a slightly-wobbly finger still counts as a tap, not a drag.
+  const gutterTap = useRef({ active: false, x: 0, y: 0, moved: false });
   const [selectArmed, setSelectArmed] = useState(false);
   // multi-touch tracking for pinch-to-zoom
   const touches = useRef(new Map<number, { x: number; y: number }>());
@@ -978,6 +981,13 @@ export default function Timeline({
     }
     velRef.current = 0;
 
+    // a tap in the lane-label gutter is a toggle, never a pan (either input type)
+    if (!e.shiftKey && x < LANE_GUTTER) {
+      if (e.pointerType === "touch") touches.current.set(e.pointerId, { x, y });
+      gutterTap.current = { active: true, x, y, moved: false };
+      return;
+    }
+
     if (e.pointerType === "touch") {
       touches.current.set(e.pointerId, { x, y });
       if (touches.current.size === 2) {
@@ -986,6 +996,7 @@ export default function Timeline({
         pinch.current = { dist: Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)) };
         drag.current.active = false;
         brush.current.active = false;
+        gutterTap.current.active = false;
         return;
       }
       // one finger: pan by default (mobile convention); the ▭ chip arms a brush
@@ -998,7 +1009,7 @@ export default function Timeline({
     }
 
     // mouse/pen: Shift+drag pans (with momentum); plain drag sweeps a range.
-    if (e.shiftKey || x < LANE_GUTTER) {
+    if (e.shiftKey) {
       drag.current = { active: true, lastX: x, lastT: performance.now(), moved: false };
     } else {
       brush.current = { active: true, x0: x, x1: x, moved: false };
@@ -1010,6 +1021,14 @@ export default function Timeline({
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     mouseRef.current = { x, y };
+
+    // gutter tap in progress: cancel it only on a decisive move (finger wobble ok)
+    if (gutterTap.current.active) {
+      const thr = e.pointerType === "touch" ? 18 : 6;
+      if (Math.abs(x - gutterTap.current.x) > thr || Math.abs(y - gutterTap.current.y) > thr)
+        gutterTap.current.moved = true;
+      return;
+    }
 
     // pinch-zoom: two tracked touches → scale the window around their midpoint
     if (e.pointerType === "touch" && touches.current.has(e.pointerId)) {
@@ -1071,8 +1090,21 @@ export default function Timeline({
         if (touches.current.size < 2) pinch.current = null;
         drag.current.active = false;
         brush.current.active = false;
+        gutterTap.current.active = false;
         return;
       }
+    }
+
+    // finishing a lane-gutter tap → toggle that lane's polity expansion
+    if (gutterTap.current.active) {
+      const moved = gutterTap.current.moved;
+      gutterTap.current = { active: false, x: 0, y: 0, moved: false };
+      if (!moved) {
+        const hitRow = rowLayoutRef.current.find((rl) => y >= rl.yTop && y < rl.yBottom);
+        if (hitRow && hitRow.row.kind === "continent" && hitRow.row.expandable)
+          onToggleLane(hitRow.row.lane);
+      }
+      return;
     }
 
     // finishing a range brush
@@ -1091,14 +1123,6 @@ export default function Timeline({
     const wasDrag = drag.current.moved;
     drag.current.active = false;
     if (!wasDrag) {
-      // click in the label column on an expandable continent → toggle it
-      if (x < LANE_GUTTER) {
-        const hitRow = rowLayoutRef.current.find((rl) => y >= rl.yTop && y < rl.yBottom);
-        if (hitRow && hitRow.row.kind === "continent" && hitRow.row.expandable) {
-          onToggleLane(hitRow.row.lane);
-          return;
-        }
-      }
       // click a ⊕count badge → zoom into that composite's span
       const badge = badgesRef.current.find((b) => (x - b.x) ** 2 + (y - b.y) ** 2 <= b.r * b.r);
       if (badge) {
@@ -1126,6 +1150,7 @@ export default function Timeline({
     if (touches.current.size < 2) pinch.current = null;
     drag.current.active = false;
     brush.current.active = false;
+    gutterTap.current.active = false;
     requestDraw();
   };
 

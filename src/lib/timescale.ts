@@ -123,9 +123,15 @@ export const ERAS: Era[] = [
   { label: "Paleozoic", start: -541_000_000, end: -252_000_000, tint: "rgba(60,170,140,0.09)" },
   { label: "Mesozoic", start: -252_000_000, end: -66_000_000, tint: "rgba(90,180,90,0.09)" },
   { label: "Cenozoic", start: -66_000_000, end: -10_000, tint: "rgba(150,170,70,0.09)" },
+  // Human history, finer-grained. These are a sliver at full zoom and reveal
+  // themselves (label shown once wide enough) as you zoom toward recent times.
   { label: "Prehistory", start: -10_000, end: -3000, tint: "rgba(180,140,70,0.10)" },
-  { label: "Antiquity", start: -3000, end: 500, tint: "rgba(190,120,70,0.10)" },
-  { label: "Middle Ages", start: 500, end: 1500, tint: "rgba(150,100,90,0.10)" },
-  { label: "Early Modern", start: 1500, end: 1800, tint: "rgba(120,110,140,0.10)" },
-  { label: "Modern", start: 1800, end: PRESENT_YEAR + 5, tint: "rgba(90,120,170,0.11)" },
+  { label: "Ancient", start: -3000, end: -800, tint: "rgba(195,130,65,0.10)" },
+  { label: "Classical Antiquity", start: -800, end: 500, tint: "rgba(200,120,70,0.10)" },
+  { label: "Middle Ages", start: 500, end: 1400, tint: "rgba(150,100,90,0.10)" },
+  { label: "Renaissance", start: 1400, end: 1600, tint: "rgba(160,110,120,0.11)" },
+  { label: "Early Modern", start: 1600, end: 1800, tint: "rgba(120,110,150,0.10)" },
+  { label: "Industrial Age", start: 1800, end: 1914, tint: "rgba(110,120,150,0.11)" },
+  { label: "Modern", start: 1914, end: 2000, tint: "rgba(90,120,170,0.11)" },
+  { label: "Digital Age", start: 2000, end: PRESENT_YEAR + 5, tint: "rgba(70,130,180,0.12)" },
 ];

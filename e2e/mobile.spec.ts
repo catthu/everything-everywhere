@@ -84,6 +84,42 @@ test.describe("mobile", () => {
     await expect(page.getByRole("button", { name: "Zoom to selected range" })).toHaveCount(0);
   });
 
+  test("the detail drawer overlays the timeline instead of compressing it", async ({ page }) => {
+    const canvas = page.locator("canvas").first();
+    const before = (await canvas.boundingBox())!.height;
+
+    // open the sheet and select an event
+    await page.getByRole("button", { name: "Expand panel" }).click();
+    await page.getByRole("button", { name: /Columbus Reaches America/ }).first().click();
+    await expect(page.getByRole("heading", { name: "Columbus Reaches America" })).toBeVisible();
+
+    // the timeline canvas keeps ~full height (drawer floats over it, doesn't shrink it)
+    const after = (await canvas.boundingBox())!.height;
+    expect(after).toBeGreaterThan(before - 20);
+    // and the panel is a fixed overlay
+    const pos = await page.evaluate(() => {
+      const h = document.querySelector("h2");
+      const panel = h?.closest("aside")?.parentElement?.parentElement;
+      return panel ? getComputedStyle(panel).position : "";
+    });
+    expect(pos).toBe("fixed");
+  });
+
+  test("a tap in the lane gutter never pans the timeline", async ({ page }) => {
+    const box = (await page.locator("canvas").first().boundingBox())!;
+    const hashBefore = new URL(page.url()).hash;
+    // a plain tap (down→up, no move) at x=30 (inside the 64px lane gutter)
+    await page.evaluate((b) => {
+      const c = document.querySelector("canvas")!;
+      const x = b.x + 30, y = b.y + b.height * 0.5;
+      const fire = (t: string) =>
+        c.dispatchEvent(new PointerEvent(t, { pointerId: 1, pointerType: "touch", isPrimary: true, clientX: x, clientY: y, bubbles: true }));
+      fire("pointerdown"); fire("pointerup");
+    }, box);
+    await page.waitForTimeout(700); // debounced hash sync
+    expect(new URL(page.url()).hash).toBe(hashBefore); // viewport unchanged → no pan
+  });
+
   test("the ▭ Select chip arms a one-shot range brush", async ({ page }) => {
     await page.getByRole("button", { name: "Toggle range-select mode" }).click();
     const box = (await page.locator("canvas").first().boundingBox())!;

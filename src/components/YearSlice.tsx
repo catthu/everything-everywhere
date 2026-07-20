@@ -28,11 +28,13 @@ interface Props {
   onZoomRange?: () => void;
 }
 
-// Proximity window scales with how far back we are (log-ish), so "around 1500"
-// means ± a few decades but "around 3 Ga" means ± tens of millions of years.
+// The "around this moment" window is era-appropriate: a fixed *fraction* of how
+// long ago the moment is, which is constant in the log-time scale (so it feels
+// the same at every zoom). Recent → a handful of years; deep prehistory → millennia;
+// deep time → millions of years. Small floor so the modern era stays tight.
 function windowFor(year: number): number {
   const ya = Math.abs(PRESENT_YEAR - year);
-  return Math.max(30, ya * 0.04);
+  return Math.max(3, ya * 0.02);
 }
 
 export default function YearSlice({

@@ -959,15 +959,17 @@ export default function HistoryExplorer({
             else the year-slice */}
         {(selected || activeStory || ((cursorYear != null || rangeSel) && showSlice)) && (
           <div
-            className={`flex w-full shrink-0 flex-col transition-[height] duration-300 md:h-auto md:w-[336px] ${
-              sheetOpen ? "h-[55vh]" : "h-11"
+            className={`flex w-full shrink-0 flex-col bg-slate-950/95 md:static md:z-auto md:h-auto md:w-[336px] md:rounded-none md:bg-transparent md:shadow-none ${
+              sheetOpen
+                ? "fixed inset-x-0 bottom-0 top-[12vh] z-40 rounded-t-2xl shadow-2xl shadow-black/60"
+                : "h-11"
             }`}
           >
             {/* peek / grab bar — phones only */}
             <button
               onClick={() => setSheetOpen((v) => !v)}
               aria-label={sheetOpen ? "Collapse panel" : "Expand panel"}
-              className="flex h-11 shrink-0 items-center justify-between gap-3 border-t border-white/10 bg-slate-950/95 px-4 md:hidden"
+              className="flex h-11 shrink-0 items-center justify-between gap-3 rounded-t-2xl border-t border-white/10 bg-slate-950/95 px-4 md:hidden"
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="h-1 w-8 shrink-0 rounded-full bg-white/25" />

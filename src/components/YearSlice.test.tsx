@@ -9,9 +9,10 @@ const ALL = new Set(CATEGORIES.map((c) => c.key));
 
 describe("YearSlice", () => {
   it("groups nearby events by lane and shows a total count", () => {
+    // both within the (era-appropriate) window around 1500
     const events = [
-      makeEvent({ title: "Columbus", yearStart: 1492, lane: "europe" }),
-      makeEvent({ title: "Aztec Fall", yearStart: 1521, lane: "americas", category: "war" }),
+      makeEvent({ title: "Columbus", yearStart: 1497, lane: "europe" }),
+      makeEvent({ title: "Aztec Fall", yearStart: 1504, lane: "americas", category: "war" }),
     ];
     render(
       <YearSlice events={events} year={1500} visibleCategories={ALL} onSelect={() => {}} onClose={() => {}} />,
