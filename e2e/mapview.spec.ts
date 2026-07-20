@@ -165,3 +165,17 @@ test("the map has a playback speed slider and a prominent playhead year", async 
   await expect(bigYear).toBeVisible();
   await page.getByRole("button", { name: /Pause/i }).click();
 });
+
+test("selecting an event stops autoplay", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "🗺 Map" }).click();
+  await page.waitForTimeout(500);
+
+  await page.getByRole("button", { name: /Play through time/i }).click();
+  await expect(page.getByRole("button", { name: /Pause/i })).toBeVisible();
+
+  // clicking an event to inspect it halts the sweep
+  await page.getByRole("button", { name: /Ethiopian Solomonic Dynasty|Suleiman|Safavid/ }).first().click();
+  await expect(page.getByRole("button", { name: /Pause/i })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Play through time/i })).toBeVisible();
+});

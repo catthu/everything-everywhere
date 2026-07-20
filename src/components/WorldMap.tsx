@@ -14,7 +14,7 @@ import {
   type Story,
 } from "@/lib/taxonomy";
 import { basemapFor } from "@/lib/basemap";
-import { PRESENT_YEAR, proximityWindow } from "@/lib/timescale";
+import { PRESENT_YEAR, proximityWindow, formatYear } from "@/lib/timescale";
 import { declutterMarks, type MapMark } from "@/lib/mapDeclutter";
 
 const MAX_ZOOM = 12;
@@ -68,6 +68,10 @@ interface Props {
   compact?: boolean; // mini-map styling
   className?: string;
   timeWindow?: { yearLeft: number; yearRight: number }; // events outside are dimmed
+  /** the broad on-screen time range (the whole band viewport). A causal thread to an
+   *  event outside this range is not drawn; inside the range but outside timeWindow →
+   *  drawn as a ghost with its year, for context. */
+  rangeWindow?: { yearLeft: number; yearRight: number };
   /** search results: matching ids stay lit, everything else dims (null = no search). */
   highlightIds?: Set<number> | null;
   /** the playhead year — causal lines animate cause→effect as it passes each effect. */
@@ -97,6 +101,7 @@ export default function WorldMap({
   compact = false,
   className,
   timeWindow,
+  rangeWindow,
   highlightIds = null,
   focusYear = null,
   focusMoving = false,
@@ -290,6 +295,12 @@ export default function WorldMap({
       const end = ev.yearEnd ?? ev.yearStart;
       return end >= timeWindow.yearLeft && ev.yearStart <= timeWindow.yearRight;
     };
+    // the broad on-screen range: a causal thread to an event OUTSIDE this is not drawn.
+    const inRange = (ev: HistoryEvent) => {
+      if (!rangeWindow) return true;
+      const end = ev.yearEnd ?? ev.yearStart;
+      return end >= rangeWindow.yearLeft && ev.yearStart <= rangeWindow.yearRight;
+    };
 
     // ── screen-space declutter (2D LOD): crowded low-importance pins fade;
     //    zooming in spreads pins apart so more reveal. Hover is NOT forced here. ──
@@ -331,12 +342,20 @@ export default function WorldMap({
       };
 
       if (activeId != null) {
-        // FOCUS: the active event's threads, fully drawn, with the neighbour's dot
+        // FOCUS: the active event's threads, fully drawn, with the neighbour's dot.
+        // A neighbour off the current era-window is drawn as a GHOST (hollow, faint)
+        // and every neighbour is labelled with its year so an off-screen-in-time dot
+        // is never a mystery target.
+        const nbLabels: { x: number; y: number; r: number; title: string; year: string; ghost: boolean }[] = [];
         for (const c of connections) {
           if (c.fromId !== activeId && c.toId !== activeId) continue;
           const a = ptById.get(c.fromId);
           const b = ptById.get(c.toId);
           if (!a || !b) continue;
+          const ea = eventById.get(c.fromId);
+          const eb = eventById.get(c.toId);
+          // an endpoint outside the broad on-screen range isn't shown → skip the thread
+          if (!ea || !eb || !inRange(ea) || !inRange(eb)) continue;
           const color = CONNECTION_KIND_MAP[c.kind]?.color ?? "#94a3b8";
           const cp = ctrl(a, b);
           ctx.globalAlpha = 0.9;
@@ -360,14 +379,61 @@ export default function WorldMap({
           const np = ptById.get(nb);
           const ne = eventById.get(nb);
           if (np && ne) {
-            ctx.globalAlpha = 0.9;
-            ctx.fillStyle = CATEGORY_MAP[ne.category]?.color ?? "#94a3b8";
-            ctx.beginPath();
-            ctx.arc(np[0], np[1], 4, 0, Math.PI * 2);
-            ctx.fill();
+            const ncolor = CATEGORY_MAP[ne.category]?.color ?? "#94a3b8";
+            const ghost = !inWindow(ne); // off the current era-window → context-only
+            if (ghost) {
+              // hollow, faint ring: reads as "elsewhere in time"
+              ctx.globalAlpha = 0.35;
+              ctx.fillStyle = ncolor;
+              ctx.beginPath();
+              ctx.arc(np[0], np[1], 3, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 0.85;
+              ctx.strokeStyle = ncolor;
+              ctx.lineWidth = 1.25;
+              ctx.setLineDash([2, 2]);
+              ctx.beginPath();
+              ctx.arc(np[0], np[1], 5.5, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            } else {
+              // on-era neighbour: a solid dot
+              ctx.globalAlpha = 0.95;
+              ctx.fillStyle = ncolor;
+              ctx.beginPath();
+              ctx.arc(np[0], np[1], 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            nbLabels.push({ x: np[0], y: np[1], r: ghost ? 6 : 4, title: ne.title, year: formatYear(ne.yearStart), ghost });
           }
           ctx.globalAlpha = 1;
         }
+        // neighbour labels on top of all arcs: "Title" + year, with a legibility chip
+        ctx.textBaseline = "middle";
+        for (const l of nbLabels) {
+          ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+          const tw = Math.min(ctx.measureText(l.title).width, 150);
+          ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+          const yw = ctx.measureText(l.year).width;
+          const boxW = Math.max(tw, yw) + 12;
+          const flip = l.x + l.r + 6 + boxW > w; // near the right edge → put label left
+          const bx = flip ? l.x - l.r - 6 - boxW : l.x + l.r + 6;
+          const by = l.y - 15;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(2,6,23,0.72)";
+          ctx.beginPath();
+          ctx.roundRect(bx, by, boxW, 30, 5);
+          ctx.fill();
+          const textX = bx + 6;
+          ctx.textAlign = "left";
+          ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillStyle = l.ghost ? "rgba(226,232,240,0.78)" : "#f1f5f9";
+          ctx.fillText(l.title, textX, by + 9, 150);
+          ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+          ctx.fillStyle = l.ghost ? "rgba(148,163,184,0.95)" : "rgba(148,163,184,0.85)";
+          ctx.fillText((l.ghost ? "⟳ " : "") + l.year, textX, by + 21);
+        }
+        ctx.globalAlpha = 1;
       } else if (focusMoving && focusYear != null) {
         // ANIMATED: draw only threads whose effect is near the moving playhead
         for (const c of connections) {
@@ -376,6 +442,8 @@ export default function WorldMap({
           const ef = eventById.get(c.fromId);
           const et = eventById.get(c.toId);
           if (!pf || !pt || !ef || !et) continue;
+          // an endpoint off the broad on-screen range isn't shown → skip the thread
+          if (!inRange(ef) || !inRange(et)) continue;
           // chronological order: cause = earlier, effect = later
           const forward = ef.yearStart <= et.yearStart;
           const pCause = forward ? pf : pt;
@@ -581,7 +649,7 @@ export default function WorldMap({
   useEffect(() => {
     requestDraw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [located, connections, showConnections, story, storyStepId, visibleCategories, hoveredId, selectedId, compact, timeWindow, highlightIds, focusYear, focusMoving]);
+  }, [located, connections, showConnections, story, storyStepId, visibleCategories, hoveredId, selectedId, compact, timeWindow, rangeWindow, highlightIds, focusYear, focusMoving]);
 
   const hitTest = (x: number, y: number): HistoryEvent | null => {
     // fingers are less precise than a mouse — widen the tap target on touch screens

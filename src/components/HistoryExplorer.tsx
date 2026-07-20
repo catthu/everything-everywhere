@@ -158,6 +158,13 @@ export default function HistoryExplorer({
     }
     return { yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) };
   }, [rangeSel, cursorYear, viewport]);
+  // the broad on-screen time range (the whole band viewport). A causal thread to an
+  // event OUTSIDE this range isn't drawn at all; one inside the range but outside the
+  // tight era window (mapFocus) is drawn as a ghost. Two thresholds, graceful decay.
+  const mapRange = useMemo(
+    () => ({ yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) }),
+    [viewport],
+  );
   const [view, setView] = useState<"timeline" | "map">("timeline");
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState<HistoryEvent | null>(null);
@@ -418,6 +425,7 @@ export default function HistoryExplorer({
       setLinkingFrom(null);
       return;
     }
+    setPlaying(false); // picking an event to inspect halts the autoplay sweep
     setSelected(e);
     setCursorYear(e.yearStart);
     setSheetOpen(true); // surface the detail sheet on phones
@@ -957,6 +965,7 @@ export default function HistoryExplorer({
                 onHover={(ev, x, y) => setHovered(ev ? { ev, x, y } : null)}
                 onSelect={handleSelect}
                 timeWindow={mapFocus}
+                rangeWindow={mapRange}
                 highlightIds={searchGlowIds}
                 focusYear={cursorYear}
                 focusMoving={focusMoving}
@@ -1004,7 +1013,7 @@ export default function HistoryExplorer({
               </span>
               {/* prominent playhead year, sitting in the ocean above Antarctica */}
               {focusMoving && cursorYear != null && (
-                <span className="pointer-events-none absolute bottom-[13%] left-1/2 z-10 -translate-x-1/2 select-none font-mono text-4xl font-bold tabular-nums text-sky-200/85 drop-shadow-[0_2px_12px_rgba(2,6,23,0.9)] md:text-5xl">
+                <span className="pointer-events-none absolute bottom-[13%] left-1/2 z-10 -translate-x-1/2 select-none font-mono text-4xl font-bold tabular-nums text-slate-500/60 md:text-5xl">
                   {formatYear(Math.round(cursorYear))}
                 </span>
               )}
