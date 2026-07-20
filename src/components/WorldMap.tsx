@@ -14,7 +14,7 @@ import {
   type Story,
 } from "@/lib/taxonomy";
 import { basemapFor } from "@/lib/basemap";
-import { PRESENT_YEAR } from "@/lib/timescale";
+import { PRESENT_YEAR, proximityWindow } from "@/lib/timescale";
 import { declutterMarks, type MapMark } from "@/lib/mapDeclutter";
 
 const MAX_ZOOM = 12;
@@ -70,6 +70,11 @@ interface Props {
   timeWindow?: { yearLeft: number; yearRight: number }; // events outside are dimmed
   /** search results: matching ids stay lit, everything else dims (null = no search). */
   highlightIds?: Set<number> | null;
+  /** the playhead year — causal lines animate cause→effect as it passes each effect. */
+  focusYear?: number | null;
+  /** true only while the playhead is actively moving (scrub/autoplay) — gates the
+   *  causal-line animation so a static moment shows no lines. */
+  focusMoving?: boolean;
 }
 
 interface Pin {
@@ -93,7 +98,10 @@ export default function WorldMap({
   className,
   timeWindow,
   highlightIds = null,
+  focusYear = null,
+  focusMoving = false,
 }: Props) {
+  const eventById = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef({ w: 0, h: 0 });
@@ -301,37 +309,45 @@ export default function WorldMap({
     }
     const declut = compact ? null : declutterMarks(marks, 15);
 
-    // connection arcs (flight-path style) between geolocated pairs.
-    // Not in deep time — the linked events don't belong to that era's map.
+    // ── causal threads ──
+    // Two modes: (1) FOCUS — clicking/hovering an event traces its threads (static);
+    // (2) ANIMATED — while the playhead is MOVING (scrub/autoplay), each cause→effect
+    // line draws as the playhead crosses the effect's era, ghosting the cause at the
+    // start. Nothing at rest, so a static moment shows no lines.
     if (showConnections && !compact && mode !== "deeptime") {
       const activeId = hoveredId ?? selectedId;
       ctx.lineCap = "round";
-      for (const c of connections) {
-        const a = ptById.get(c.fromId);
-        const b = ptById.get(c.toId);
-        if (!a || !b) continue;
-        const active = activeId != null && (c.fromId === activeId || c.toId === activeId);
-        if (activeId != null && !active) continue; // focus mode: only active links
-        const color = CONNECTION_KIND_MAP[c.kind]?.color ?? "#94a3b8";
-        const mx = (a[0] + b[0]) / 2;
-        const my = (a[1] + b[1]) / 2;
-        const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        // control point perpendicular-ish, bowed up for a great-circle feel
-        const cpx = mx;
-        const cpy = my - Math.min(dist * 0.3, 140);
-        ctx.globalAlpha = active ? 0.9 : 0.22;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = active ? 2 : 1;
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.quadraticCurveTo(cpx, cpy, b[0], b[1]);
-        ctx.stroke();
-        // arrowhead at target for active links
-        if (active) {
-          const t = 0.9;
-          const dx = 2 * (1 - t) * (cpx - a[0]) + 2 * t * (b[0] - cpx);
-          const dy = 2 * (1 - t) * (cpy - a[1]) + 2 * t * (b[1] - cpy);
-          const ang = Math.atan2(dy, dx);
+      // control point that bows the arc up for a great-circle feel
+      const ctrl = (a: [number, number], b: [number, number]): [number, number] => [
+        (a[0] + b[0]) / 2,
+        (a[1] + b[1]) / 2 - Math.min(Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.3, 140),
+      ];
+      const bez = (a: [number, number], cp: [number, number], b: [number, number], t: number) => {
+        const mt = 1 - t;
+        return [
+          mt * mt * a[0] + 2 * mt * t * cp[0] + t * t * b[0],
+          mt * mt * a[1] + 2 * mt * t * cp[1] + t * t * b[1],
+        ];
+      };
+
+      if (activeId != null) {
+        // FOCUS: the active event's threads, fully drawn, with the neighbour's dot
+        for (const c of connections) {
+          if (c.fromId !== activeId && c.toId !== activeId) continue;
+          const a = ptById.get(c.fromId);
+          const b = ptById.get(c.toId);
+          if (!a || !b) continue;
+          const color = CONNECTION_KIND_MAP[c.kind]?.color ?? "#94a3b8";
+          const cp = ctrl(a, b);
+          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.quadraticCurveTo(cp[0], cp[1], b[0], b[1]);
+          ctx.stroke();
+          const [dx, dy] = [bez(a, cp, b, 0.92)[0] - b[0], bez(a, cp, b, 0.92)[1] - b[1]];
+          const ang = Math.atan2(-dy, -dx);
           ctx.fillStyle = color;
           ctx.beginPath();
           ctx.moveTo(b[0], b[1]);
@@ -339,8 +355,67 @@ export default function WorldMap({
           ctx.lineTo(b[0] - Math.cos(ang + 0.4) * 9, b[1] - Math.sin(ang + 0.4) * 9);
           ctx.closePath();
           ctx.fill();
+          // the connected neighbour's dot, so the line has a visible target
+          const nb = c.fromId === activeId ? c.toId : c.fromId;
+          const np = ptById.get(nb);
+          const ne = eventById.get(nb);
+          if (np && ne) {
+            ctx.globalAlpha = 0.9;
+            ctx.fillStyle = CATEGORY_MAP[ne.category]?.color ?? "#94a3b8";
+            ctx.beginPath();
+            ctx.arc(np[0], np[1], 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
         }
-        ctx.globalAlpha = 1;
+      } else if (focusMoving && focusYear != null) {
+        // ANIMATED: draw only threads whose effect is near the moving playhead
+        for (const c of connections) {
+          const pf = ptById.get(c.fromId);
+          const pt = ptById.get(c.toId);
+          const ef = eventById.get(c.fromId);
+          const et = eventById.get(c.toId);
+          if (!pf || !pt || !ef || !et) continue;
+          // chronological order: cause = earlier, effect = later
+          const forward = ef.yearStart <= et.yearStart;
+          const pCause = forward ? pf : pt;
+          const pEffect = forward ? pt : pf;
+          const yEffect = forward ? et.yearStart : ef.yearStart;
+          const w = proximityWindow(yEffect);
+          const d = (focusYear - yEffect) / w; // 0 at the effect
+          if (d < -1.6 || d > 1.6) continue;
+          const grow = Math.max(0, Math.min(1, (d + 1.6) / 1.6)); // extend cause→effect
+          const alpha = Math.max(0, 1 - Math.abs(d) / 1.6); // fade in/out around effect
+          if (alpha < 0.02) continue;
+          const color = CONNECTION_KIND_MAP[c.kind]?.color ?? "#94a3b8";
+          const cp = ctrl(pCause, pEffect);
+          ctx.globalAlpha = alpha * 0.85;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          const N = 22;
+          for (let i = 0; i <= N; i++) {
+            const [x, y] = bez(pCause, cp, pEffect, (i / N) * grow);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          // ghost the cause at the tail (brightest while the line is still short)
+          ctx.globalAlpha = alpha * (0.3 + 0.5 * (1 - grow));
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(pCause[0], pCause[1], 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          // a bright travelling head at the growing tip
+          if (grow > 0.02 && grow < 0.995) {
+            const [hx, hy] = bez(pCause, cp, pEffect, grow);
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
       }
     }
 
@@ -506,7 +581,7 @@ export default function WorldMap({
   useEffect(() => {
     requestDraw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [located, connections, showConnections, story, storyStepId, visibleCategories, hoveredId, selectedId, compact, timeWindow, highlightIds]);
+  }, [located, connections, showConnections, story, storyStepId, visibleCategories, hoveredId, selectedId, compact, timeWindow, highlightIds, focusYear, focusMoving]);
 
   const hitTest = (x: number, y: number): HistoryEvent | null => {
     // fingers are less precise than a mouse — widen the tap target on touch screens

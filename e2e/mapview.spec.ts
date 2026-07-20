@@ -90,12 +90,15 @@ test("the map zooms into regions and resets, without errors", async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-test("dragging the map time-strip selects a range for the sidebar", async ({ page }) => {
+test("dragging the map time-strip scrubs the playhead and moves the year-slice", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "🗺 Map" }).click();
   await page.waitForTimeout(500);
 
-  // the thin time-strip is the second canvas (map is the first)
+  const label = page.getByText(/Around the world · .* – .* CE/i).first();
+  const before = await label.textContent();
+
+  // the thin time-strip is the second canvas (map is the first); a drag scrubs
   const strip = page.locator("canvas").last();
   const box = (await strip.boundingBox())!;
   const y = box.y + box.height * 0.4;
@@ -104,7 +107,37 @@ test("dragging the map time-strip selects a range for the sidebar", async ({ pag
   await page.mouse.move(box.x + box.width * 0.55, y, { steps: 6 });
   await page.mouse.move(box.x + box.width * 0.72, y, { steps: 10 });
   await page.mouse.up();
+  await page.waitForTimeout(300);
 
-  // sidebar switches to range mode
-  await expect(page.getByRole("button", { name: /clear range/i })).toBeVisible();
+  // scrubbing moves the focus window (label year range changes), no range mode
+  await expect(page.getByRole("button", { name: /clear range/i })).toHaveCount(0);
+  const after = await label.textContent();
+  expect(after).not.toBe(before);
+});
+
+test("the map has a play button that animates through time", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await page.getByRole("button", { name: "🗺 Map" }).click();
+  await page.waitForTimeout(500);
+
+  const label = page.getByText(/Around the world · .* – .* CE/i).first();
+  const before = await label.textContent();
+
+  const play = page.getByRole("button", { name: /Play through time/i });
+  await expect(play).toBeVisible();
+  await play.click();
+  // it becomes a pause control while playing
+  await expect(page.getByRole("button", { name: /Pause/i })).toBeVisible();
+  await page.waitForTimeout(700);
+
+  // the focus window advanced on its own
+  const during = await label.textContent();
+  expect(during).not.toBe(before);
+
+  // pause stops it
+  await page.getByRole("button", { name: /Pause/i }).click();
+  await expect(page.getByRole("button", { name: /Play through time/i })).toBeVisible();
+  expect(errors).toEqual([]);
 });

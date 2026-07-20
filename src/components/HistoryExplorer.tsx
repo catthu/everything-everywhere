@@ -171,6 +171,16 @@ export default function HistoryExplorer({
   // Desktop (md+) ignores this and always shows the side column.
   const [sheetOpen, setSheetOpen] = useState(false);
   const [activePreset, setActivePreset] = useState<string>("Year 1500");
+  // map "play": autoplay sweeps the playhead across the band (looping); scrubbing =
+  // the user dragging the band. Either counts as "moving" → the map animates threads.
+  const [playing, setPlaying] = useState(false);
+  const [scrubbing, setScrubbing] = useState(false);
+  const focusMoving = playing || scrubbing;
+  const playRef = useRef<{ raf: number | null; t: number; last: number }>({
+    raf: null,
+    t: 0,
+    last: 0,
+  });
 
   // admin mode: unlocked by entering the password on /review (stored locally,
   // verified server-side on every mutating call — this flag only shapes the UI)
@@ -295,6 +305,38 @@ export default function HistoryExplorer({
   }, [viewport]);
   const vpAnimRef = useRef<number | null>(null);
 
+  // ── autoplay: sweep the playhead across the band's visible range, looping.
+  //    Advancing in log-time keeps the pace even; the cursor drives the map. ──
+  useEffect(() => {
+    if (!playing) return;
+    const st = playRef.current;
+    st.t = cursorYear != null ? yearToT(cursorYear) : viewportRef.current.t0;
+    st.last = 0;
+    let acc = 0;
+    const step = (now: number) => {
+      if (st.last === 0) st.last = now;
+      const dt = Math.min(0.05, (now - st.last) / 1000); // clamp big gaps
+      st.last = now;
+      const { t0, t1 } = viewportRef.current;
+      st.t += ((t1 - t0) / 11) * dt; // ~11s per sweep of the visible band
+      if (st.t >= t1) st.t = t0; // loop
+      acc += dt;
+      if (acc >= 0.033) {
+        // ~30fps state updates keep the re-render cost down
+        acc = 0;
+        setCursorYear(tToYear(st.t));
+        setRangeSel(null);
+      }
+      st.raf = requestAnimationFrame(step);
+    };
+    st.raf = requestAnimationFrame(step);
+    return () => {
+      if (st.raf != null) cancelAnimationFrame(st.raf);
+      st.raf = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
+
   const stopViewportAnim = () => {
     if (vpAnimRef.current != null) {
       cancelAnimationFrame(vpAnimRef.current);
@@ -387,6 +429,11 @@ export default function HistoryExplorer({
     setRangeSel(null);
     setCursorYear(yr);
     setShowSlice(true);
+  };
+  // manual band drag takes over from autoplay
+  const handleScrubbing = (s: boolean) => {
+    if (s) setPlaying(false);
+    setScrubbing(s);
   };
 
   const onConnectionCreated = (c: Connection) => {
@@ -883,12 +930,27 @@ export default function HistoryExplorer({
                 onSelect={handleSelect}
                 timeWindow={mapFocus}
                 highlightIds={searchGlowIds}
+                focusYear={cursorYear}
+                focusMoving={focusMoving}
               />
               <button
                 onClick={() => setView("timeline")}
                 className="press absolute left-4 top-4 z-20 rounded-lg border border-white/10 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-sky-400/40 hover:text-white"
               >
                 ← Back to timeline
+              </button>
+              {/* play: sweep the playhead across the band, animating causal threads */}
+              <button
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause" : "Play through time"}
+                title={playing ? "Pause" : "Play through time — watch cause & effect unfold"}
+                className={`press absolute bottom-3 left-4 z-20 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                  playing
+                    ? "border-sky-400/50 bg-sky-500/20 text-sky-100"
+                    : "border-white/10 bg-slate-950/70 text-slate-200 hover:border-sky-400/40 hover:text-white"
+                }`}
+              >
+                {playing ? "⏸ Pause" : "▶ Play"}
               </button>
               <span className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-wide text-slate-500">
                 Around the world · {formatYear(Math.round(mapFocus.yearLeft))} – {formatYear(Math.round(mapFocus.yearRight))}
@@ -906,7 +968,7 @@ export default function HistoryExplorer({
               cursorYear={cursorYear}
               onCursorYear={pickMoment}
               range={rangeSel}
-              onSelectRange={selectRange}
+              onScrubbing={handleScrubbing}
             />
           </div>
         )}

@@ -25,14 +25,14 @@ interface Props {
   onCursorYear: (year: number) => void;
   /** currently-selected time range (drawn as a band), or null. */
   range?: { y0: number; y1: number } | null;
-  /** called when a drag sweeps out a range on the strip. */
-  onSelectRange: (yearA: number, yearB: number) => void;
+  /** true while the user is actively dragging the playhead (drives map animation). */
+  onScrubbing?: (scrubbing: boolean) => void;
 }
 
 const MIN_WINDOW = 1e-4;
 
-// A thin time strip for the map view: drag to sweep a range, click to scrub a
-// single year, scroll to pan/zoom.
+// A thin time strip for the map view: DRAG to scrub the playhead (animates the
+// map's causal threads), tap to jump, scroll to pan/zoom.
 export default function TimeScroller({
   events,
   viewport,
@@ -41,7 +41,7 @@ export default function TimeScroller({
   cursorYear,
   onCursorYear,
   range,
-  onSelectRange,
+  onScrubbing,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -135,13 +135,10 @@ export default function TimeScroller({
       ctx.fill();
     }
 
-    // selected range band — live while dragging, else the committed range
+    // committed range band (set from the timeline); the scrub is shown by the cursor
     let bandX0: number | null = null;
     let bandX1: number | null = null;
-    if (brush.current.active) {
-      bandX0 = Math.min(brush.current.x0, brush.current.x1);
-      bandX1 = Math.max(brush.current.x0, brush.current.x1);
-    } else if (range) {
+    if (range) {
       bandX0 = tToX(yearToT(range.y0));
       bandX1 = tToX(yearToT(range.y1));
     }
@@ -264,28 +261,26 @@ export default function TimeScroller({
     const rect = canvasRef.current!.getBoundingClientRect();
     const x = e.clientX - rect.left;
     (e.target as Element).setPointerCapture(e.pointerId);
+    // drag = scrub the playhead; a plain tap (no move) just jumps there
     brush.current = { active: true, x0: x, x1: x, moved: false };
+    onCursorYear(tToYear(xToT(x)));
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const rect = canvasRef.current!.getBoundingClientRect();
     const x = e.clientX - rect.left;
     mouseX.current = x;
     if (brush.current.active) {
-      brush.current.x1 = x;
-      if (Math.abs(x - brush.current.x0) > 3) brush.current.moved = true;
+      if (!brush.current.moved && Math.abs(x - brush.current.x0) > 3) {
+        brush.current.moved = true;
+        onScrubbing?.(true); // decisive drag → animate the map's causal threads
+      }
+      if (brush.current.moved) onCursorYear(tToYear(xToT(x))); // scrub continuously
     }
     requestDraw();
   };
-  const onPointerUp = (e: React.PointerEvent) => {
-    const rect = canvasRef.current!.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const b = brush.current;
+  const onPointerUp = () => {
+    if (brush.current.moved) onScrubbing?.(false);
     brush.current = { active: false, x0: 0, x1: 0, moved: false };
-    if (b.moved) {
-      onSelectRange(tToYear(xToT(b.x0)), tToYear(xToT(b.x1)));
-    } else {
-      onCursorYear(tToYear(xToT(x))); // a plain click scrubs a single moment
-    }
     requestDraw();
   };
 
@@ -298,6 +293,10 @@ export default function TimeScroller({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={() => {
+          if (brush.current.moved) onScrubbing?.(false);
+          brush.current = { active: false, x0: 0, x1: 0, moved: false };
+        }}
         onPointerLeave={() => {
           mouseX.current = null;
           requestDraw();
