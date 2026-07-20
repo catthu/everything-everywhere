@@ -30,11 +30,12 @@ interface Props {
 
 // The "around this moment" window is era-appropriate: a fixed *fraction* of how
 // long ago the moment is, which is constant in the log-time scale (so it feels
-// the same at every zoom). Recent → a handful of years; deep prehistory → millennia;
-// deep time → millions of years. Small floor so the modern era stays tight.
+// the same at every zoom). Recent → a handful of years; ~1500 → a couple of
+// decades; deep prehistory → millennia; deep time → millions of years. Small
+// floor keeps the modern era tight.
 function windowFor(year: number): number {
   const ya = Math.abs(PRESENT_YEAR - year);
-  return Math.max(3, ya * 0.02);
+  return Math.max(5, ya * 0.05);
 }
 
 export default function YearSlice({
