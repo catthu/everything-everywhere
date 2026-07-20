@@ -133,6 +133,32 @@ export default function WorldMap({
     [events],
   );
 
+  // Same-city clusters (many events share one city's coords) can't be separated by
+  // zoom alone — they project to the same point. Give each a small deterministic
+  // offset in BASE pixels, arranged in a golden-angle spiral around the cluster.
+  // Because it's applied before the ×k zoom, it's a tight dot at world view and
+  // fans out (revealing each event) as you zoom into the city. Isolated events: none.
+  const clusterOffset = useMemo(() => {
+    const groups = new Map<string, HistoryEvent[]>();
+    for (const e of located) {
+      const key = `${Math.round((e.lat as number) * 2) / 2},${Math.round((e.lng as number) * 2) / 2}`;
+      const g = groups.get(key);
+      if (g) g.push(e);
+      else groups.set(key, [e]);
+    }
+    const off = new Map<number, [number, number]>();
+    const GA = Math.PI * (3 - Math.sqrt(5)); // golden angle → even disk packing
+    for (const arr of groups.values()) {
+      if (arr.length < 2) continue;
+      arr.sort((a, b) => b.importance - a.importance || a.id - b.id); // top event centered
+      arr.forEach((e, i) => {
+        const r = 2.3 * Math.sqrt(i);
+        off.set(e.id, [Math.cos(i * GA) * r, Math.sin(i * GA) * r]);
+      });
+    }
+    return off;
+  }, [located]);
+
   const draw = () => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -240,9 +266,13 @@ export default function WorldMap({
       if (!visibleCategories.has(ev.category)) continue;
       const p = projection([ev.lng as number, ev.lat as number]);
       if (!p) continue;
-      ptById.set(ev.id, [p[0], p[1]]);
-      if (p[0] < -pad || p[0] > w + pad || p[1] < -pad || p[1] > h + pad) continue;
-      pins.push({ ev, x: p[0], y: p[1] });
+      // spread same-city clusters; the offset grows with zoom (×k) so they fan out
+      const o = clusterOffset.get(ev.id);
+      const sx = o ? p[0] + o[0] * k : p[0];
+      const sy = o ? p[1] + o[1] * k : p[1];
+      ptById.set(ev.id, [sx, sy]);
+      if (sx < -pad || sx > w + pad || sy < -pad || sy > h + pad) continue;
+      pins.push({ ev, x: sx, y: sy });
     }
 
     // ── screen-space declutter (2D LOD): crowded low-importance pins fade;
@@ -375,8 +405,11 @@ export default function WorldMap({
         ctx.shadowColor = color;
         ctx.shadowBlur = compact ? 6 : 12;
       }
+      // time window is now a gentle HIGHLIGHT (in-window brighter), not a near-hide —
+      // so events outside the scrubbed window stay legible and the declutter (which
+      // clears on zoom) is what actually reveals crowded pins.
       ctx.fillStyle = color;
-      ctx.globalAlpha = (lit ? (compact ? 0.9 : 0.85) : 0.12) * (isHover || isSel ? 1 : dAlpha);
+      ctx.globalAlpha = isHover || isSel ? 1 : (lit ? (compact ? 0.9 : 0.92) : 0.5) * dAlpha;
       ctx.beginPath();
       ctx.arc(pin.x, pin.y, isHover || isSel ? r + 1.5 : r, 0, Math.PI * 2);
       ctx.fill();
