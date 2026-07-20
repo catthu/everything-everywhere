@@ -52,6 +52,44 @@ test("map view has a back-to-timeline control and a year scroller", async ({ pag
   await expect(page.getByRole("button", { name: "← Back to timeline" })).toHaveCount(0);
 });
 
+test("the map zooms into regions and resets, without errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/#v=map");
+  await page.reload();
+  await page.waitForTimeout(1000);
+
+  const map = page.locator("canvas").first();
+  const box = (await map.boundingBox())!;
+  // grab a sample of the (unzoomed) basemap pixels
+  const sample = async () =>
+    page.evaluate(() => {
+      const c = document.querySelector("canvas") as HTMLCanvasElement;
+      const ctx = c.getContext("2d")!;
+      const { data } = ctx.getImageData(0, 0, c.width, c.height);
+      let sum = 0;
+      for (let i = 3; i < data.length; i += 400) sum += data[i];
+      return sum;
+    });
+  const before = await sample();
+
+  // wheel-zoom into the middle of the map
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4);
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, -240);
+    await page.waitForTimeout(50);
+  }
+  await page.waitForTimeout(400);
+  const after = await sample();
+  expect(after).not.toBe(before); // the view changed (zoomed)
+
+  // the zoom controls exist; reset returns to the base view
+  await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
+  await page.getByRole("button", { name: "Reset map view" }).click();
+  await page.waitForTimeout(400);
+  expect(errors).toEqual([]);
+});
+
 test("dragging the map time-strip selects a range for the sidebar", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "🗺 Map" }).click();

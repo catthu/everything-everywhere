@@ -15,6 +15,9 @@ import {
 } from "@/lib/taxonomy";
 import { basemapFor } from "@/lib/basemap";
 import { PRESENT_YEAR } from "@/lib/timescale";
+import { declutterMarks, type MapMark } from "@/lib/mapDeclutter";
+
+const MAX_ZOOM = 12;
 
 // Reconstructed paleocoastlines (GPlates · Merdith 2021), baked at a few ages.
 const PALEO = paleomapData as unknown as Record<string, FeatureCollection>;
@@ -97,6 +100,33 @@ export default function WorldMap({
   const projRef = useRef<GeoProjection | null>(null);
   const pinsRef = useRef<Pin[]>([]);
   const rafRef = useRef<number | null>(null);
+  // geographic zoom/pan transform: screen = base(point)·k + (x,y). Kept in a ref
+  // (never React state) so panning/zooming triggers no re-renders. NB: hoveredId
+  // is deliberately excluded from the declutter's forced set — hover is pure
+  // presentation and must not re-pack the map (same lesson as the timeline).
+  const viewRef = useRef({ k: 1, x: 0, y: 0 });
+  const drag = useRef({ active: false, lastX: 0, lastY: 0, moved: false });
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ dist: number } | null>(null);
+
+  // clamp the transform so the world can't be flung entirely off-screen
+  const clampView = (k: number, x: number, y: number) => {
+    const { w, h } = sizeRef.current;
+    const kk = Math.max(1, Math.min(MAX_ZOOM, k));
+    // at k=1, x=y=0 fits the world; allow panning only within the grown extent
+    const maxX = (kk - 1) * w * 0.5 + 40;
+    const maxY = (kk - 1) * h * 0.5 + 40;
+    return { k: kk, x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
+  };
+
+  // zoom by a factor around a screen anchor (keeps that point fixed)
+  const zoomAround = (factor: number, cx: number, cy: number) => {
+    const v = viewRef.current;
+    const nk = Math.max(1, Math.min(MAX_ZOOM, v.k * factor));
+    const f = nk / v.k;
+    viewRef.current = clampView(nk, cx - f * (cx - v.x), cy - f * (cy - v.y));
+    requestDraw();
+  };
 
   const located = useMemo(
     () => events.filter((e) => e.lat != null && e.lng != null),
@@ -148,13 +178,21 @@ export default function WorldMap({
       return;
     }
 
+    const m = compact ? 4 : 20;
     const projection = geoNaturalEarth1().fitExtent(
       [
-        [compact ? 4 : 20, compact ? 4 : 20],
-        [w - (compact ? 4 : 20), h - (compact ? 4 : 20)],
+        [m, m],
+        [w - m, h - m],
       ],
       land,
     );
+    // apply the geographic zoom/pan transform on top of the fitted base
+    const { k, x: vx, y: vy } = viewRef.current;
+    if (k !== 1 || vx !== 0 || vy !== 0) {
+      const bs = projection.scale();
+      const [btx, bty] = projection.translate();
+      projection.scale(bs * k).translate([btx * k + vx, bty * k + vy]);
+    }
     projRef.current = projection;
     const path = geoPath(projection, ctx);
 
@@ -194,17 +232,36 @@ export default function WorldMap({
       ctx.stroke();
     }
 
-    // pins
+    // pins (drop those projected well off-canvas when zoomed in)
     const pins: Pin[] = [];
     const ptById = new Map<number, [number, number]>();
+    const pad = 40;
     for (const ev of located) {
       if (!visibleCategories.has(ev.category)) continue;
       const p = projection([ev.lng as number, ev.lat as number]);
       if (!p) continue;
-      pins.push({ ev, x: p[0], y: p[1] });
       ptById.set(ev.id, [p[0], p[1]]);
+      if (p[0] < -pad || p[0] > w + pad || p[1] < -pad || p[1] > h + pad) continue;
+      pins.push({ ev, x: p[0], y: p[1] });
     }
-    pinsRef.current = pins;
+
+    // ── screen-space declutter (2D LOD): crowded low-importance pins fade;
+    //    zooming in spreads pins apart so more reveal. Hover is NOT forced here. ──
+    const storyIds = story ? new Set(story.eventIds) : null;
+    const isOutside = (ev: HistoryEvent) =>
+      (storyIds != null && !storyIds.has(ev.id)) ||
+      (highlightIds != null && !highlightIds.has(ev.id));
+    const forced = new Set<number>();
+    if (selectedId != null) forced.add(selectedId);
+    if (storyStepId != null) forced.add(storyStepId);
+    if (storyIds) for (const id of storyIds) forced.add(id);
+    if (highlightIds) for (const id of highlightIds) forced.add(id);
+    const marks: MapMark[] = [];
+    for (const p of pins) {
+      if (isOutside(p.ev)) continue;
+      marks.push({ id: p.ev.id, x: p.x, y: p.y, priority: p.ev.importance, forced: forced.has(p.ev.id) });
+    }
+    const declut = compact ? null : declutterMarks(marks, 15);
 
     // connection arcs (flight-path style) between geolocated pairs.
     // Not in deep time — the linked events don't belong to that era's map.
@@ -250,7 +307,6 @@ export default function WorldMap({
     }
 
     // story journey: connect the story's geolocated events in order
-    const storyIds = story ? new Set(story.eventIds) : null;
     if (story && !compact) {
       const pts = story.eventIds
         .map((id) => ptById.get(id))
@@ -287,10 +343,13 @@ export default function WorldMap({
       return end >= timeWindow.yearLeft && ev.yearStart <= timeWindow.yearRight;
     };
 
-    for (const pin of pins) {
-      const outsideStory = storyIds != null && !storyIds.has(pin.ev.id);
-      const outsideSearch = highlightIds != null && !highlightIds.has(pin.ev.id);
-      if (outsideStory || outsideSearch) {
+    // sort so important pins (and their labels) draw last / on top
+    const drawOrder = [...pins].sort((a, b) => a.ev.importance - b.ev.importance);
+    const drawn: Pin[] = [];
+    const labelRects: [number, number, number, number][] = []; // occupied [x0,y0,x1,y1]
+    ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+    for (const pin of drawOrder) {
+      if (isOutside(pin.ev)) {
         // de-emphasise pins outside the active story / search results
         const c = CATEGORY_MAP[pin.ev.category]?.color ?? "#94a3b8";
         ctx.globalAlpha = 0.12;
@@ -299,12 +358,15 @@ export default function WorldMap({
         ctx.arc(pin.x, pin.y, 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
+        drawn.push(pin);
         continue;
       }
-      const cat = CATEGORY_MAP[pin.ev.category];
-      const color = cat?.color ?? "#94a3b8";
       const isHover = pin.ev.id === hoveredId;
       const isSel = pin.ev.id === selectedId;
+      const dAlpha = declut?.get(pin.ev.id) ?? 1;
+      if (dAlpha < 0.04 && !isHover && !isSel) continue; // crowded out
+      const cat = CATEGORY_MAP[pin.ev.category];
+      const color = cat?.color ?? "#94a3b8";
       const lit = inWindow(pin.ev);
       // don't scatter modern-located events over deep-time coastlines
       if (mode === "deeptime" && !lit) continue;
@@ -314,12 +376,13 @@ export default function WorldMap({
         ctx.shadowBlur = compact ? 6 : 12;
       }
       ctx.fillStyle = color;
-      ctx.globalAlpha = lit ? (compact ? 0.9 : 0.85) : 0.12;
+      ctx.globalAlpha = (lit ? (compact ? 0.9 : 0.85) : 0.12) * (isHover || isSel ? 1 : dAlpha);
       ctx.beginPath();
       ctx.arc(pin.x, pin.y, isHover || isSel ? r + 1.5 : r, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.shadowBlur = 0;
+      drawn.push(pin);
       if (isSel && !compact) {
         ctx.strokeStyle = "#e2e8f0";
         ctx.lineWidth = 1.5;
@@ -327,14 +390,25 @@ export default function WorldMap({
         ctx.arc(pin.x, pin.y, r + 3.5, 0, Math.PI * 2);
         ctx.stroke();
       }
-      if (!compact && lit && pin.ev.importance >= 5) {
-        ctx.fillStyle = "rgba(226,232,240,0.85)";
-        ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText(pin.ev.title, pin.x + r + 4, pin.y, 130);
+      // label: solidly-visible, important-enough pins, with collision avoidance —
+      // more labels fit as you zoom in (pins spread apart, fewer collide)
+      const wantsLabel = isHover || isSel || (lit && dAlpha > 0.85 && pin.ev.importance >= 4);
+      if (!compact && wantsLabel) {
+        const tw = Math.min(ctx.measureText(pin.ev.title).width, 130);
+        const lx = pin.x + r + 4;
+        const rect: [number, number, number, number] = [lx - 2, pin.y - 7, lx + tw + 2, pin.y + 7];
+        const collides = labelRects.some((q) => rect[0] < q[2] && rect[2] > q[0] && rect[1] < q[3] && rect[3] > q[1]);
+        if (isHover || isSel || !collides) {
+          ctx.fillStyle = isHover || isSel ? "#f1f5f9" : `rgba(226,232,240,${(0.55 + 0.35 * dAlpha).toFixed(2)})`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(pin.ev.title, lx, pin.y, 130);
+          labelRects.push(rect);
+        }
       }
     }
+    // only drawn pins are hit-testable (decluttered ones reveal on zoom)
+    pinsRef.current = drawn;
 
     if (!compact) {
       ctx.textAlign = "center";
@@ -417,26 +491,144 @@ export default function WorldMap({
     return best;
   };
 
+  const resetView = () => {
+    viewRef.current = { k: 1, x: 0, y: 0 };
+    requestDraw();
+  };
+
+  // wheel zoom (non-passive so preventDefault works)
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c || compact) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = c.getBoundingClientRect();
+      zoomAround(Math.exp(-e.deltaY * 0.0015), e.clientX - rect.left, e.clientY - rect.top);
+    };
+    c.addEventListener("wheel", onWheel, { passive: false });
+    return () => c.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compact]);
+
+  const relXY = (e: React.PointerEvent) => {
+    const rect = canvasRef.current!.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    if (compact) return;
+    const { x, y } = relXY(e);
+    try {
+      (e.target as Element).setPointerCapture(e.pointerId);
+    } catch {
+      /* jsdom / synthetic events */
+    }
+    if (e.pointerType === "touch") {
+      touches.current.set(e.pointerId, { x, y });
+      if (touches.current.size === 2) {
+        const [p1, p2] = [...touches.current.values()];
+        pinch.current = { dist: Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)) };
+        drag.current.active = false;
+        return;
+      }
+    }
+    drag.current = { active: true, lastX: x, lastY: y, moved: false };
+  };
+
+  const onMove = (e: React.PointerEvent) => {
+    if (compact) return;
+    const { x, y } = relXY(e);
+    if (e.pointerType === "touch" && touches.current.has(e.pointerId)) {
+      touches.current.set(e.pointerId, { x, y });
+      if (pinch.current && touches.current.size >= 2) {
+        const [p1, p2] = [...touches.current.values()];
+        const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        zoomAround(dist / pinch.current.dist, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+        pinch.current.dist = dist;
+        return;
+      }
+    }
+    if (drag.current.active) {
+      const dx = x - drag.current.lastX;
+      const dy = y - drag.current.lastY;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) drag.current.moved = true;
+      drag.current.lastX = x;
+      drag.current.lastY = y;
+      const v = viewRef.current;
+      viewRef.current = clampView(v.k, v.x + dx, v.y + dy);
+      canvasRef.current!.style.cursor = "grabbing";
+      requestDraw();
+      return;
+    }
+    const hit = hitTest(x, y);
+    onHover(hit, e.clientX, e.clientY);
+    canvasRef.current!.style.cursor = hit ? "pointer" : "grab";
+  };
+
+  const onUp = (e: React.PointerEvent) => {
+    if (compact) return;
+    const { x, y } = relXY(e);
+    if (e.pointerType === "touch") {
+      touches.current.delete(e.pointerId);
+      if (pinch.current) {
+        if (touches.current.size < 2) pinch.current = null;
+        drag.current.active = false;
+        return;
+      }
+    }
+    const wasDrag = drag.current.moved;
+    drag.current.active = false;
+    if (canvasRef.current) canvasRef.current.style.cursor = "grab";
+    if (!wasDrag) {
+      const hit = hitTest(x, y);
+      if (hit) onSelect(hit);
+    }
+  };
+
+  const onCancel = (e: React.PointerEvent) => {
+    touches.current.delete(e.pointerId);
+    if (touches.current.size < 2) pinch.current = null;
+    drag.current.active = false;
+  };
+
+  const ctrlBtn =
+    "flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-slate-950/80 text-sm text-slate-200 backdrop-blur transition hover:border-sky-400/40 hover:bg-slate-900";
+
   return (
-    <div ref={wrapRef} className={className ?? "h-full w-full"}>
+    <div ref={wrapRef} className={`relative ${className ?? "h-full w-full"}`}>
       <canvas
         ref={canvasRef}
-        className="h-full w-full"
-        style={{ cursor: compact ? "default" : "crosshair" }}
-        onPointerMove={(e) => {
-          if (compact) return;
-          const rect = canvasRef.current!.getBoundingClientRect();
-          const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
-          onHover(hit, e.clientX, e.clientY);
-          canvasRef.current!.style.cursor = hit ? "pointer" : "crosshair";
-        }}
-        onPointerLeave={() => !compact && onHover(null, 0, 0)}
-        onClick={(e) => {
-          const rect = canvasRef.current!.getBoundingClientRect();
-          const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
-          if (hit) onSelect(hit);
+        className="h-full w-full touch-none"
+        style={{ cursor: compact ? "default" : "grab" }}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onCancel}
+        onPointerLeave={() => {
+          if (!compact && !drag.current.active) onHover(null, 0, 0);
         }}
       />
+      {!compact && (
+        <div className="absolute bottom-3 right-3 z-10 flex flex-col gap-1">
+          <button
+            onClick={() => zoomAround(1.6, sizeRef.current.w / 2, sizeRef.current.h / 2)}
+            aria-label="Zoom in"
+            className={ctrlBtn}
+          >
+            +
+          </button>
+          <button
+            onClick={() => zoomAround(1 / 1.6, sizeRef.current.w / 2, sizeRef.current.h / 2)}
+            aria-label="Zoom out"
+            className={ctrlBtn}
+          >
+            −
+          </button>
+          <button onClick={resetView} aria-label="Reset map view" title="Reset view" className={ctrlBtn}>
+            ⤢
+          </button>
+        </div>
+      )}
     </div>
   );
 }

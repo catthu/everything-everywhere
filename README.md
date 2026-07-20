@@ -50,8 +50,11 @@ happening everywhere at once. (Yes, the name is a pun.)
   region by region, with a highlighted band on the axis and a clearable range chip.
   (On the main timeline plain drag selects a range; **Shift-drag** still pans, as do
   the arrow keys and scroll wheel.)
-- **Synced world map — with deep-time geography.** Toggle to a full world map of
-  geolocated events with the **🗺 Map** button. A thin time
+- **Synced, zoomable world map — with deep-time geography.** Toggle to a full world
+  map of geolocated events with the **🗺 Map** button. **Drag to pan, scroll/pinch to
+  zoom** into a region (+/−/reset controls too) — and like the timeline, pins
+  **declutter by importance in screen space**, so a crowded continent stays legible
+  and zooming in reveals the events hidden underneath. A thin time
   scroller lets you scrub the years, highlighting events in the visible window. And
   the basemap matches the era: a **starfield before Earth exists**, an **ocean world**
   for the deep Precambrian, real **reconstructed paleocoastlines** for the last ~1 Gyr
