@@ -11,6 +11,18 @@ const YA_MAX = PRESENT_YEAR - BIG_BANG_YEAR;
 export const MAX_T = Math.log10(YA_MAX + 1);
 export const MIN_T = 0;
 
+/**
+ * The era-appropriate "around this moment" half-window: a fixed fraction of how
+ * long ago the moment is (constant in the log-time scale, so it feels the same at
+ * every zoom). Recent → a handful of years; ~1500 → a couple of decades; deep
+ * prehistory → millennia. Shared by the year-slice list and the map so both show
+ * the same set of events. Small floor keeps the modern era tight.
+ */
+export function proximityWindow(year: number): number {
+  const ya = Math.abs(PRESENT_YEAR - year);
+  return Math.max(5, ya * 0.05);
+}
+
 /** Gregorian year -> world coordinate t in [0, MAX_T]. */
 export function yearToT(year: number): number {
   const ya = PRESENT_YEAR - year; // years ago (>= 0 for the past)

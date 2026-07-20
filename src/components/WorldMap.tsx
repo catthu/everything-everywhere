@@ -275,6 +275,14 @@ export default function WorldMap({
       pins.push({ ev, x: sx, y: sy });
     }
 
+    // events in the era-appropriate time window (matches the "around the world"
+    // list). Outside the window → hidden (the map is a snapshot at the playhead).
+    const inWindow = (ev: HistoryEvent) => {
+      if (!timeWindow) return true;
+      const end = ev.yearEnd ?? ev.yearStart;
+      return end >= timeWindow.yearLeft && ev.yearStart <= timeWindow.yearRight;
+    };
+
     // ── screen-space declutter (2D LOD): crowded low-importance pins fade;
     //    zooming in spreads pins apart so more reveal. Hover is NOT forced here. ──
     const storyIds = story ? new Set(story.eventIds) : null;
@@ -288,7 +296,7 @@ export default function WorldMap({
     if (highlightIds) for (const id of highlightIds) forced.add(id);
     const marks: MapMark[] = [];
     for (const p of pins) {
-      if (isOutside(p.ev)) continue;
+      if (isOutside(p.ev) || !inWindow(p.ev)) continue;
       marks.push({ id: p.ev.id, x: p.x, y: p.y, priority: p.ev.importance, forced: forced.has(p.ev.id) });
     }
     const declut = compact ? null : declutterMarks(marks, 15);
@@ -367,12 +375,6 @@ export default function WorldMap({
       }
     }
 
-    const inWindow = (ev: HistoryEvent) => {
-      if (!timeWindow) return true;
-      const end = ev.yearEnd ?? ev.yearStart;
-      return end >= timeWindow.yearLeft && ev.yearStart <= timeWindow.yearRight;
-    };
-
     // sort so important pins (and their labels) draw last / on top
     const drawOrder = [...pins].sort((a, b) => a.ev.importance - b.ev.importance);
     const drawn: Pin[] = [];
@@ -393,23 +395,20 @@ export default function WorldMap({
       }
       const isHover = pin.ev.id === hoveredId;
       const isSel = pin.ev.id === selectedId;
+      // outside the era-appropriate window: hidden, unless it's the selected event
+      const lit = inWindow(pin.ev);
+      if (!lit && !isSel) continue;
       const dAlpha = declut?.get(pin.ev.id) ?? 1;
       if (dAlpha < 0.04 && !isHover && !isSel) continue; // crowded out
       const cat = CATEGORY_MAP[pin.ev.category];
       const color = cat?.color ?? "#94a3b8";
-      const lit = inWindow(pin.ev);
-      // don't scatter modern-located events over deep-time coastlines
-      if (mode === "deeptime" && !lit) continue;
       const r = compact ? 2.2 : 3 + Math.min(pin.ev.importance, 5) * 0.6;
-      if ((isHover || isSel) && lit) {
+      if (isHover || isSel) {
         ctx.shadowColor = color;
         ctx.shadowBlur = compact ? 6 : 12;
       }
-      // time window is now a gentle HIGHLIGHT (in-window brighter), not a near-hide —
-      // so events outside the scrubbed window stay legible and the declutter (which
-      // clears on zoom) is what actually reveals crowded pins.
       ctx.fillStyle = color;
-      ctx.globalAlpha = isHover || isSel ? 1 : (lit ? (compact ? 0.9 : 0.92) : 0.5) * dAlpha;
+      ctx.globalAlpha = isHover || isSel ? 1 : (compact ? 0.9 : 0.92) * dAlpha;
       ctx.beginPath();
       ctx.arc(pin.x, pin.y, isHover || isSel ? r + 1.5 : r, 0, Math.PI * 2);
       ctx.fill();
@@ -425,7 +424,7 @@ export default function WorldMap({
       }
       // label: solidly-visible, important-enough pins, with collision avoidance —
       // more labels fit as you zoom in (pins spread apart, fewer collide)
-      const wantsLabel = isHover || isSel || (lit && dAlpha > 0.85 && pin.ev.importance >= 4);
+      const wantsLabel = isHover || isSel || (dAlpha > 0.85 && pin.ev.importance >= 3);
       if (!compact && wantsLabel) {
         const tw = Math.min(ctx.measureText(pin.ev.title).width, 130);
         const lx = pin.x + r + 4;

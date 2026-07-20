@@ -29,9 +29,9 @@ test("map view has a back-to-timeline control and a year scroller", async ({ pag
   const back = page.getByRole("button", { name: "← Back to timeline" });
   await expect(back).toBeVisible();
 
-  // map + scroller are two separate canvases; the highlight label reflects the window
+  // map + scroller are two separate canvases; the window label reflects the focus
   await expect(page.locator("canvas")).toHaveCount(2);
-  await expect(page.getByText(/Highlighting/i)).toBeVisible();
+  await expect(page.getByText(/Around the world · .* – .* CE/i).first()).toBeVisible();
 
   // the map canvas must actually PAINT (its backing store sized + non-blank pixels) —
   // guards the StrictMode remount bug that left the map blank

@@ -7,7 +7,7 @@ import {
   type HistoryEvent,
   type LaneKey,
 } from "@/lib/taxonomy";
-import { formatYear, formatYearRange, PRESENT_YEAR } from "@/lib/timescale";
+import { formatYear, formatYearRange, proximityWindow } from "@/lib/timescale";
 
 export interface YearRange {
   y0: number; // earlier (chronologically smaller) year
@@ -28,16 +28,6 @@ interface Props {
   onZoomRange?: () => void;
 }
 
-// The "around this moment" window is era-appropriate: a fixed *fraction* of how
-// long ago the moment is, which is constant in the log-time scale (so it feels
-// the same at every zoom). Recent → a handful of years; ~1500 → a couple of
-// decades; deep prehistory → millennia; deep time → millions of years. Small
-// floor keeps the modern era tight.
-function windowFor(year: number): number {
-  const ya = Math.abs(PRESENT_YEAR - year);
-  return Math.max(5, ya * 0.05);
-}
-
 export default function YearSlice({
   events,
   year,
@@ -48,7 +38,7 @@ export default function YearSlice({
   onClearRange,
   onZoomRange,
 }: Props) {
-  const win = windowFor(year);
+  const win = proximityWindow(year);
   const eventById = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
 
   const byLane = useMemo(() => {

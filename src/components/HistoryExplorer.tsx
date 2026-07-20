@@ -30,6 +30,7 @@ import {
   yearToT,
   tToYear,
   formatYear,
+  proximityWindow,
   BIG_BANG_YEAR,
   PRESENT_YEAR,
 } from "@/lib/timescale";
@@ -147,6 +148,16 @@ export default function HistoryExplorer({
     () => (searchIds ? expandWithParents(searchIds, events) : null),
     [searchIds, events],
   );
+  // the map shows the SAME era-appropriate window as the "around the world" list —
+  // the selected range if any, else the playhead ± the logarithmic proximity window.
+  const mapFocus = useMemo(() => {
+    if (rangeSel) return { yearLeft: rangeSel.y0, yearRight: rangeSel.y1 };
+    if (cursorYear != null) {
+      const w = proximityWindow(cursorYear);
+      return { yearLeft: cursorYear - w, yearRight: cursorYear + w };
+    }
+    return { yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) };
+  }, [rangeSel, cursorYear, viewport]);
   const [view, setView] = useState<"timeline" | "map">("timeline");
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState<HistoryEvent | null>(null);
@@ -870,10 +881,7 @@ export default function HistoryExplorer({
                 selectedId={selected?.id ?? null}
                 onHover={(ev, x, y) => setHovered(ev ? { ev, x, y } : null)}
                 onSelect={handleSelect}
-                timeWindow={{
-                  yearLeft: tToYear(viewport.t0),
-                  yearRight: tToYear(viewport.t1),
-                }}
+                timeWindow={mapFocus}
                 highlightIds={searchGlowIds}
               />
               <button
@@ -883,7 +891,7 @@ export default function HistoryExplorer({
                 ← Back to timeline
               </button>
               <span className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-wide text-slate-500">
-                Highlighting {formatYear(Math.round(tToYear(viewport.t0)))} – {formatYear(Math.round(tToYear(viewport.t1)))}
+                Around the world · {formatYear(Math.round(mapFocus.yearLeft))} – {formatYear(Math.round(mapFocus.yearRight))}
               </span>
             </div>
             <TimeScroller
