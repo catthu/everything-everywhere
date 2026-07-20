@@ -329,9 +329,11 @@ export default function Timeline({
       const b = e.yearEnd != null ? tToX(yearToT(e.yearEnd)) : a;
       return Math.abs(b - a);
     };
+    // NB: hoveredId is deliberately NOT here — hover is pure presentation (drawn
+    // brighter/bigger at draw time). Including it would let a hovered dot claim
+    // declutter space and re-pack its row, making the dot jump on hover.
     const forceVisible = new Set<number>();
     if (selectedId != null) forceVisible.add(selectedId);
-    if (hoveredId != null) forceVisible.add(hoveredId);
     if (story) for (const id of story.eventIds) forceVisible.add(id);
     if (highlightIds) for (const id of highlightIds) forceVisible.add(id); // search hits surface at any zoom
     // zoom = how many times narrower the view is than the full deep-time span
