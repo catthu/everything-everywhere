@@ -4,6 +4,21 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Spanish_flu",
     "matched": "Spanish flu"
   },
+  "1953 Iranian Coup": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Operationajax.jpg/500px-Operationajax.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat",
+    "matched": "1953 Iranian coup d'état"
+  },
+  "1970 Bhola Cyclone": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/15B_1970-11-12_0956Z.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+    "matched": "1970 Bhola cyclone"
+  },
+  "1973 Oil Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/West_Texas_Intermediate_oil_prices_1950%E2%80%932000_%28with_1973_highlight%29.svg/500px-West_Texas_Intermediate_oil_prices_1950%E2%80%932000_%28with_1973_highlight%29.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+    "matched": "1973 oil crisis"
+  },
   "Abbasid Caliphate": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Abbasid_banner.svg/500px-Abbasid_banner.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Abbasid_Caliphate",
@@ -44,10 +59,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Razi",
     "matched": "Razi"
   },
+  "AlexNet Sparks the Deep Learning Era": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/AlexNet_block_diagram.svg/500px-AlexNet_block_diagram.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/AlexNet",
+    "matched": "AlexNet"
+  },
   "Alexander the Great": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg/500px-Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_the_Great",
     "matched": "Alexander the Great"
+  },
+  "Algerian War of Independence": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/National_Liberation_Army_Soldiers_%287%29.jpg/500px-National_Liberation_Army_Soldiers_%287%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Algerian_War",
+    "matched": "Algerian War"
   },
   "Almohad Caliphate": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Almohad_dynasty_en.svg/500px-Almohad_dynasty_en.svg.png",
@@ -58,6 +83,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Expansi%C3%B3nAlmor%C3%A1vide.svg/500px-Expansi%C3%B3nAlmor%C3%A1vide.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Almoravid_dynasty",
     "matched": "Almoravid dynasty"
+  },
+  "AlphaGo Beats Lee Sedol": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+    "matched": "AlphaGo versus Lee Sedol"
   },
   "An Lushan Rebellion": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/An_Lushan_Rebellion.png/500px-An_Lushan_Rebellion.png",
@@ -94,15 +124,50 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Aristotle",
     "matched": "Aristotle"
   },
+  "Armenian Genocide": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Column_of_deportees_walking_through_Harput_vilayet_during_the_Armenian_genocide_%28cropped%29.jpg/500px-Column_of_deportees_walking_through_Harput_vilayet_during_the_Armenian_genocide_%28cropped%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Armenian_genocide",
+    "matched": "Armenian genocide"
+  },
+  "Aryabhata's Astronomy and Mathematics": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Aryabhatta_of_Bihar.jpg/500px-Aryabhatta_of_Bihar.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Aryabhata",
+    "matched": "Aryabhata"
+  },
+  "Asian Financial Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Asienkrise.svg/500px-Asienkrise.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis",
+    "matched": "1997 Asian financial crisis"
+  },
   "Assassination at Sarajevo": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/DC-1914-27-d-Sarajevo-cropped.jpg/500px-DC-1914-27-d-Sarajevo-cropped.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
     "matched": "Assassination of Archduke Franz Ferdinand"
   },
+  "Assassination of Gandhi": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Gandhi_Smriti_Delhi.jpg/500px-Gandhi_Smriti_Delhi.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_Mahatma_Gandhi",
+    "matched": "Assassination of Mahatma Gandhi"
+  },
+  "Assassination of Indira Gandhi": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/PathOfMartyrdom.JPG/500px-PathOfMartyrdom.JPG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_Indira_Gandhi",
+    "matched": "Assassination of Indira Gandhi"
+  },
+  "Assassination of John F. Kennedy": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/JFK_Motorcade_GettyImages-517330536.jpg/500px-JFK_Motorcade_GettyImages-517330536.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy",
+    "matched": "Assassination of John F. Kennedy"
+  },
   "Assassination of Julius Caesar": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg/500px-Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
     "matched": "Assassination of Julius Caesar"
+  },
+  "Assassination of Martin Luther King Jr.": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Assassination_of_Martin_Luther_King_Jr.",
+    "matched": "Assassination of Martin Luther King Jr."
   },
   "Athenian Democracy": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Discurso_funebre_pericles.PNG/500px-Discurso_funebre_pericles.PNG",
@@ -134,6 +199,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Tenochtitlan",
     "matched": "Tenochtitlan"
   },
+  "Babbage's Analytical Engine": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Babbages_Analytical_Engine%2C_1834-1871._%289660574685%29.jpg/500px-Babbages_Analytical_Engine%2C_1834-1871._%289660574685%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Analytical_engine",
+    "matched": "Analytical engine"
+  },
   "Babylonian Captivity": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Tissot_The_Flight_of_the_Prisoners.jpg/500px-Tissot_The_Flight_of_the_Prisoners.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Babylonian_captivity",
@@ -143,6 +213,36 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Johann_Sebastian_Bach.jpg/500px-Johann_Sebastian_Bach.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
     "matched": "Johann Sebastian Bach"
+  },
+  "Bakelite, the First Plastic": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Bakelit_Struktur.svg/500px-Bakelit_Struktur.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bakelite",
+    "matched": "Bakelite"
+  },
+  "Balfour Declaration": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Balfour_declaration_unmarked.jpg/500px-Balfour_declaration_unmarked.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Balfour_Declaration",
+    "matched": "Balfour Declaration"
+  },
+  "Balkan Wars": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Luleburgaz_Battle_Postcard.jpg/500px-Luleburgaz_Battle_Postcard.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Balkan_Wars",
+    "matched": "Balkan Wars"
+  },
+  "Banded Iron Formations": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Banded_iron_formation_Dales_Gorge.jpg/500px-Banded_iron_formation_Dales_Gorge.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Banded_iron_formation",
+    "matched": "Banded iron formation"
+  },
+  "Bandung Conference": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Plenary_session_during_the_Bandung_Conference.png/500px-Plenary_session_during_the_Bandung_Conference.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bandung_Conference",
+    "matched": "Bandung Conference"
+  },
+  "Bangladesh Liberation War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/BangladeshLiberationWarMontage.jpg/500px-BangladeshLiberationWarMontage.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bangladesh_Liberation_War",
+    "matched": "Bangladesh Liberation War"
   },
   "Battle of Ain Jalut": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Campaign_of_the_Battle_of_Ain_Jalut_1260.svg/500px-Campaign_of_the_Battle_of_Ain_Jalut_1260.svg.png",
@@ -168,6 +268,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/A_painting_in_Chehel_Sotoun1.jpg/500px-A_painting_in_Chehel_Sotoun1.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Chaldiran",
     "matched": "Battle of Chaldiran"
+  },
+  "Battle of Dien Bien Phu": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Victory_in_Battle_of_Dien_Bien_Phu.jpg/500px-Victory_in_Battle_of_Dien_Bien_Phu.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Dien_Bien_Phu",
+    "matched": "Battle of Dien Bien Phu"
   },
   "Battle of Hastings": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Bayeux_Tapestry_scene57_Harold_death.jpg/500px-Bayeux_Tapestry_scene57_Harold_death.jpg",
@@ -249,30 +354,65 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Telephone",
     "matched": "Telephone"
   },
+  "Bengal Famine of 1943": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Dead_or_dying_children_on_a_Calcutta_street_%28the_Statesman_22_August_1943%29.jpg/500px-Dead_or_dying_children_on_a_Calcutta_street_%28the_Statesman_22_August_1943%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bengal_famine_of_1943",
+    "matched": "Bengal famine of 1943"
+  },
   "Bhakti Movement": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Meerabai_%28crop%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Bhakti_movement",
     "matched": "Bhakti movement"
+  },
+  "Bhopal Disaster": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Union_Carbide_pesticide_factory%2C_Bhopal%2C_India%2C_1985.jpg/500px-Union_Carbide_pesticide_factory%2C_Bhopal%2C_India%2C_1985.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bhopal_disaster",
+    "matched": "Bhopal disaster"
+  },
+  "Bi Sheng's Movable Type": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Beijing.Musee_imprimerie.caracteres_mobiles.Bisheng.jpg/500px-Beijing.Musee_imprimerie.caracteres_mobiles.Bisheng.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bi_Sheng",
+    "matched": "Bi Sheng"
   },
   "Birth of Jazz": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Jazz",
     "matched": "Jazz"
   },
+  "Bohr Model of the Atom": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Bohr_atom_model.svg/500px-Bohr_atom_model.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bohr_model",
+    "matched": "Bohr model"
+  },
   "Bolívar's Independence Campaigns": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Sim%25C3%25B3n%20Bol%25C3%25ADvar",
     "matched": "Sim%C3%B3n Bol%C3%ADvar"
+  },
+  "Boole's Laws of Thought": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Portrait_of_George_Boole.png/500px-Portrait_of_George_Boole.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/George_Boole",
+    "matched": "George Boole"
   },
   "Borobudur Built": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/500px-Pradaksina.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Borobudur",
     "matched": "Borobudur"
   },
+  "Bosnian War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Krupa_nakon_rata.JPG/500px-Krupa_nakon_rata.JPG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bosnian_War",
+    "matched": "Bosnian War"
+  },
   "Boxer Rebellion": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Taku_Forts_Landing.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Boxer_Rebellion",
     "matched": "Boxer Rebellion"
+  },
+  "Brahmagupta's Rules for Zero": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Brahmagupta",
+    "matched": "Brahmagupta"
   },
   "Brazil Abolishes Slavery": {
     "imageUrl": null,
@@ -289,6 +429,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Bretton_Woods_system",
     "matched": "Bretton Woods system"
   },
+  "Brexit Referendum": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Coat_of_arms_of_the_United_Kingdom_%282024%2C_lesser_arms%29.svg/500px-Coat_of_arms_of_the_United_Kingdom_%282024%2C_lesser_arms%29.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/2016_United_Kingdom_European_Union_membership_referendum",
+    "matched": "2016 United Kingdom European Union membership referendum"
+  },
   "British Raj": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/British_Indian_Empire_1909_Imperial_Gazetteer_of_India.jpg/500px-British_Indian_Empire_1909_Imperial_Gazetteer_of_India.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/British_Raj",
@@ -299,15 +444,35 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Bronze_Age",
     "matched": "Bronze Age"
   },
+  "Brown v. Board of Education": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education",
+    "matched": "Brown v. Board of Education"
+  },
+  "Buckminsterfullerene Discovered": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/C60-Fulleren-kristallin.JPG/500px-C60-Fulleren-kristallin.JPG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Buckminsterfullerene",
+    "matched": "Buckminsterfullerene"
+  },
   "Buddha": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg/500px-Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/The_Buddha",
     "matched": "The Buddha"
   },
+  "Building of the Berlin Wall": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/500px-Berlinermauer.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Wall",
+    "matched": "Berlin Wall"
+  },
   "COVID-19 Pandemic": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg/500px-Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/COVID-19_pandemic",
     "matched": "COVID-19 pandemic"
+  },
+  "CRISPR Gene Editing": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png/500px-Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+    "matched": "CRISPR gene editing"
   },
   "Caesar's Conquest of Gaul": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg/500px-Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg",
@@ -324,10 +489,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/California_gold_rush",
     "matched": "California gold rush"
   },
+  "Cambodian Genocide": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Skulls_from_the_killing_fields.jpg/500px-Skulls_from_the_killing_fields.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cambodian_genocide",
+    "matched": "Cambodian genocide"
+  },
   "Cambrian Explosion": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Cambrian_explosion",
     "matched": "Cambrian explosion"
+  },
+  "Camp David Accords": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Close_up_of_Menahem_Begin%2C_Jimmy_Carter_and_Anwar_Sadat_at_Camp_David.%2C_09-07-1978_-_NARA_-_181133.tif/lossy-page1-500px-Close_up_of_Menahem_Begin%2C_Jimmy_Carter_and_Anwar_Sadat_at_Camp_David.%2C_09-07-1978_-_NARA_-_181133.tif.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Camp_David_Accords",
+    "matched": "Camp David Accords"
   },
   "Canadian Confederation": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Fathers_of_Confederation_LAC_c001855.jpg/500px-Fathers_of_Confederation_LAC_c001855.jpg",
@@ -338,6 +513,21 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Alethopteris_serli_and_Neuropteris_sp.%2C_Carboniferous_%28Pennsylvanian%29%2C_Llewellyn_Formation%2C_St._Clair%2C_Schuykill_County%2C_Pennsylvania%2C_USA_-_Houston_Museum_of_Natural_Science_-_DSC01757.JPG/500px-thumbnail.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Carboniferous_rainforest_collapse",
     "matched": "Carboniferous rainforest collapse"
+  },
+  "Carboniferous Rainforest Collapse": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Alethopteris_serli_and_Neuropteris_sp.%2C_Carboniferous_%28Pennsylvanian%29%2C_Llewellyn_Formation%2C_St._Clair%2C_Schuykill_County%2C_Pennsylvania%2C_USA_-_Houston_Museum_of_Natural_Science_-_DSC01757.JPG/500px-thumbnail.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Carboniferous_rainforest_collapse",
+    "matched": "Carboniferous rainforest collapse"
+  },
+  "Carnac Stones Erected": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/4748.1099_Menhire%2C_bis_zu_4_Meter_hoch%2C_von_OstnachWest_in_1167_Meter_Langen_Alignements_%28Granit-Steinreihen%29_in_einem_Halbkreis_endend_Le_M%C3%A9nec%2C_Carnac%2C_Departement_Morbihan%2C_Bretagne_Steffen_Heilfort.jpg/500px-thumbnail.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Carnac_stones",
+    "matched": "Carnac stones"
+  },
+  "Carnation Revolution": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Revolu%C3%A7%C3%A3o_dos_Cravos.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Carnation_Revolution",
+    "matched": "Carnation Revolution"
   },
   "Carthage Founded": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Montage_ville_de_Carthage.png/500px-Montage_ville_de_Carthage.png",
@@ -354,6 +544,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Lascaux",
     "matched": "Lascaux"
   },
+  "Cell Theory": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/HeLa_cells_stained_with_Hoechst_33258.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cell_theory",
+    "matched": "Cell theory"
+  },
+  "Challenger Disaster": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Challenger_explosion.jpg/500px-Challenger_explosion.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster",
+    "matched": "Space Shuttle Challenger disaster"
+  },
   "Chavín Culture Flourishes": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Chav%25C3%25ADn%20culture",
@@ -363,6 +563,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Meteorite_explosion_over_Chelyabinsk_on_February_15%2C_2013.gif",
     "sourceUrl": "https://en.wikipedia.org/wiki/Chelyabinsk_meteor",
     "matched": "Chelyabinsk meteor"
+  },
+  "Chernobyl Disaster": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/IAEA_02790015_%285613115146%29.jpg/500px-IAEA_02790015_%285613115146%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Chernobyl_disaster",
+    "matched": "Chernobyl disaster"
+  },
+  "Chicago Pile-1, First Nuclear Reactor": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Stagg_Field_reactor.jpg/500px-Stagg_Field_reactor.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Chicago_Pile-1",
+    "matched": "Chicago Pile-1"
   },
   "Chichen Itza Rises": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/500px-Chichen_Itza_3.jpg",
@@ -434,6 +644,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Confucius",
     "matched": "Confucius"
   },
+  "Congo Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/UN_Baluba_camp.jpg/500px-UN_Baluba_camp.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Congo_Crisis",
+    "matched": "Congo Crisis"
+  },
   "Congress of Vienna": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Europe_1815_map_en.png/500px-Europe_1815_map_en.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Congress_of_Vienna",
@@ -484,6 +699,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Crimean_War",
     "matched": "Crimean War"
   },
+  "Cuban Missile Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/PGM-19A_Jupiter_missile-02.jpg/500px-PGM-19A_Jupiter_missile-02.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis",
+    "matched": "Cuban Missile Crisis"
+  },
   "Cuban Revolution": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg/500px-Fidel_Castro_and_his_men_in_the_Sierra_Maestra.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Cuban_Revolution",
@@ -519,6 +739,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Normandy_landings",
     "matched": "Normandy landings"
   },
+  "Dalton's Atomic Theory": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/John_Dalton_by_Thomas_Phillips%2C_1835.jpg/500px-John_Dalton_by_Thomas_Phillips%2C_1835.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/John_Dalton",
+    "matched": "John Dalton"
+  },
   "Dante's Divine Comedy": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Dante_Domenico_di_Michelino.jpg/500px-Dante_Domenico_di_Michelino.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Divine_Comedy",
@@ -528,6 +753,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Origin_of_Species_title_page.jpg/500px-Origin_of_Species_title_page.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
     "matched": "On the Origin of Species"
+  },
+  "Deep Blue Beats Kasparov": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Deep_Blue.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+    "matched": "Deep Blue versus Garry Kasparov"
   },
   "Delhi Sultanate": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Map_of_the_Mamluk_Dynasty.png/500px-Map_of_the_Mamluk_Dynasty.png",
@@ -549,10 +779,40 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Tetrarchy",
     "matched": "Tetrarchy"
   },
+  "Discovery of Blood Groups": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Karl_Landsteiner_nobel.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Karl_Landsteiner",
+    "matched": "Karl Landsteiner"
+  },
+  "Discovery of Insulin": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Insulin_struct.png/500px-Insulin_struct.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Insulin",
+    "matched": "Insulin"
+  },
+  "Discovery of Nuclear Fission": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nuclear_fission_reaction.svg/500px-Nuclear_fission_reaction.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Discovery_of_nuclear_fission",
+    "matched": "Discovery of nuclear fission"
+  },
   "Discovery of Oil in Persia": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Masjed_Soleyman_20190304_09.jpg/500px-Masjed_Soleyman_20190304_09.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Masjed_Soleyman",
     "matched": "Masjed Soleyman"
+  },
+  "Discovery of Pulsars": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Chart_Showing_Radio_Signal_of_First_Identified_Pulsar.jpg/500px-Chart_Showing_Radio_Signal_of_First_Identified_Pulsar.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/PSR_B1919%2B21",
+    "matched": "PSR B1919+21"
+  },
+  "Discovery of Tutankhamun's Tomb": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/500px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tutankhamun",
+    "matched": "Tutankhamun"
+  },
+  "Discovery of Uranus": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/500px-Uranus_Voyager2_color_calibrated.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Uranus",
+    "matched": "Uranus"
   },
   "Discovery of X-rays": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Color_X-ray_photogram.jpg/500px-Color_X-ray_photogram.jpg",
@@ -564,6 +824,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
     "matched": "Dissolution of the Soviet Union"
   },
+  "Dogs Are Domesticated": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Canis_lupus_howling_on_glacial_erratic.jpg/500px-Canis_lupus_howling_on_glacial_erratic.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Domestication_of_the_dog",
+    "matched": "Domestication of the dog"
+  },
+  "Dolly the Sheep Cloned": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Dolly_(sheep)",
+    "matched": "Dolly (sheep)"
+  },
   "Dome of the Rock Built": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Jerusalem_DomeoftheRock_J65_%28cropped%29.JPG/500px-Jerusalem_DomeoftheRock_J65_%28cropped%29.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
@@ -573,6 +843,21 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_the_Dutch_East_India_Company.svg/500px-Flag_of_the_Dutch_East_India_Company.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_East_India_Company",
     "matched": "Dutch East India Company"
+  },
+  "ENIAC, First Electronic Computer": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/ENIAC_Penn1.jpg/500px-ENIAC_Penn1.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/ENIAC",
+    "matched": "ENIAC"
+  },
+  "Earliest Figurative Cave Art": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg/500px-Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lubang_Jeriji_Sal%C3%A9h",
+    "matched": "Lubang Jeriji Saléh"
+  },
+  "Earliest Pottery": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Wannian_Xianrendong_yizhi_8816.jpg/500px-Wannian_Xianrendong_yizhi_8816.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Xianren_Cave",
+    "matched": "Xianren Cave"
   },
   "Earth Forms": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Geologic_Clock_with_events_and_periods.svg/500px-Geologic_Clock_with_events_and_periods.svg.png",
@@ -588,6 +873,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/500px-AhuTongariki.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Moai",
     "matched": "Moai"
+  },
+  "Easter Rising": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg/500px-The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Easter_Rising",
+    "matched": "Easter Rising"
+  },
+  "Eddington Confirms General Relativity": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Highest_resolution_image_of_the_1919_solar_eclipse.tif/lossy-page1-500px-Highest_resolution_image_of_the_1919_solar_eclipse.tif.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Eddington_experiment",
+    "matched": "Eddington experiment"
   },
   "Edict of Milan Legalizes Christianity": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Constantine_Chiaramonti_Inv1749.jpg/500px-Constantine_Chiaramonti_Inv1749.jpg",
@@ -644,6 +939,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Reionization",
     "matched": "Reionization"
   },
+  "Eradication of Smallpox": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Child_with_Smallpox_Bangladesh.jpg/500px-Child_with_Smallpox_Bangladesh.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Smallpox",
+    "matched": "Smallpox"
+  },
   "Eratosthenes Measures Earth": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Portrait_of_Eratosthenes.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Eratosthenes",
@@ -663,6 +963,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg/500px-P.Penn._Museum_inv._E02748_Euclid%27s_Elements_2.5.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
     "matched": "Euclid's Elements"
+  },
+  "Evidence for Dark Matter": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/500px-WMAP_2012.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Dark_matter",
+    "matched": "Dark matter"
   },
   "Fall of Constantinople": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Siege_of_Constantinople_fresco%2C_Moldovi%C8%9Ba_monastery%2C_Vatra_Moldovi%C8%9Bei%2C_2017.jpg/500px-Siege_of_Constantinople_fresco%2C_Moldovi%C8%9Ba_monastery%2C_Vatra_Moldovi%C8%9Bei%2C_2017.jpg",
@@ -714,20 +1019,45 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Fibonacci",
     "matched": "Fibonacci"
   },
+  "First Amniotes": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Amniota.jpg/500px-Amniota.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Amniote",
+    "matched": "Amniote"
+  },
   "First Australians": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/First_Australians",
     "matched": "First Australians"
+  },
+  "First Birds: Archaeopteryx": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Archaeopteryx_lithographica_%28Berlin_specimen%29.jpg/500px-Archaeopteryx_lithographica_%28Berlin_specimen%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Archaeopteryx",
+    "matched": "Archaeopteryx"
+  },
+  "First Black Hole Identified": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Cygnus_IAU.svg/500px-Cygnus_IAU.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+    "matched": "Cygnus X-1"
   },
   "First Cities: Uruk": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Uruk",
     "matched": "Uruk"
   },
+  "First Continents Form": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Cratons_West_Gondwana.svg/500px-Cratons_West_Gondwana.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Craton",
+    "matched": "Craton"
+  },
   "First Council of Nicaea": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/%CE%9C%CE%B9%CF%87%CE%B1%CE%AE%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg/500px-%CE%9C%CE%B9%CF%87%CE%B1%CE%AE%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea",
     "matched": "First Council of Nicaea"
+  },
+  "First Crewed Commercial Spaceflight": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/SpaceX_Demo-2_Launch_%28NHQ202005300044%29.jpg/500px-SpaceX_Demo-2_Launch_%28NHQ202005300044%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2",
+    "matched": "Crew Dragon Demo-2"
   },
   "First Exoplanet Discovered": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Artist_impression_of_the_exoplanet_51_Pegasi_b.jpg/500px-Artist_impression_of_the_exoplanet_51_Pegasi_b.jpg",
@@ -748,6 +1078,21 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/WMAP_2012.png/500px-WMAP_2012.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution",
     "matched": "Galaxy formation and evolution"
+  },
+  "First Human Heart Transplant": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/%D0%9F%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5_%D0%B2_%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9_%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B5_%D1%80%D0%B5%D1%86%D0%B8%D0%BF%D0%B8%D0%B5%D0%BD%D1%82%D0%B0.JPG/500px-%D0%9F%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5_%D0%B2_%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9_%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B5_%D1%80%D0%B5%D1%86%D0%B8%D0%BF%D0%B8%D0%B5%D0%BD%D1%82%D0%B0.JPG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Heart_transplantation",
+    "matched": "Heart transplantation"
+  },
+  "First Human in Space": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg/500px-%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Vostok_1",
+    "matched": "Vostok 1"
+  },
+  "First IVF Birth": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Louise_Brown",
+    "matched": "Louise Brown"
   },
   "First Image of a Black Hole": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Messier_87_Hubble_WikiSky.jpg/500px-Messier_87_Hubble_WikiSky.jpg",
@@ -774,6 +1119,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Primate",
     "matched": "Primate"
   },
+  "First Public Ether Anesthesia": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/The_First_Operation_Under_Ether_-_Robert_Hinckley.jpg/500px-The_First_Operation_Under_Ether_-_Robert_Hinckley.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/World_Anaesthesia_Day",
+    "matched": "World Anaesthesia Day"
+  },
   "First Public Railway": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Tracts_vol_57_p252_1821_Plan_of_intended_Stockton_and_Darlington_Railway.jpg/500px-Tracts_vol_57_p252_1821_Plan_of_intended_Stockton_and_Darlington_Railway.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
@@ -789,6 +1139,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Stellar_population",
     "matched": "Stellar population"
   },
+  "First Stone Tools: Oldowan": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Canto_tallado_2-Guelmim-Es_Semara.jpg/500px-Canto_tallado_2-Guelmim-Es_Semara.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Oldowan",
+    "matched": "Oldowan"
+  },
   "First Transcontinental Railroad": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg/500px-East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/First_transcontinental_railroad",
@@ -798,6 +1153,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Archaeopteris_hibernica_2.JPG/500px-Archaeopteris_hibernica_2.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Archaeopteris",
     "matched": "Archaeopteris"
+  },
+  "First Vertebrates": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Vertebrata_002.png/500px-Vertebrata_002.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Vertebrate",
+    "matched": "Vertebrate"
+  },
+  "First Working Laser": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/ANDY7187.jpg/500px-ANDY7187.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Laser",
+    "matched": "Laser"
   },
   "Fleming Discovers Penicillin": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Penicillin_core.svg/500px-Penicillin_core.svg.png",
@@ -813,6 +1178,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Jamestownzuniga.jpg/500px-Jamestownzuniga.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Jamestown",
     "matched": "Jamestown"
+  },
+  "Founding of NATO": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/NATO_OTAN_landscape_logo.svg/500px-NATO_OTAN_landscape_logo.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/NATO",
+    "matched": "NATO"
+  },
+  "Founding of OPEC": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_OPEC.svg/500px-Flag_of_OPEC.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/OPEC",
+    "matched": "OPEC"
   },
   "Founding of Saudi Arabia": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/500px-Flag_of_Saudi_Arabia.svg.png",
@@ -834,10 +1209,25 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/French_Revolution",
     "matched": "French Revolution"
   },
+  "Fukushima Nuclear Accident": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fukushima_I_by_Digital_Globe.jpg/500px-Fukushima_I_by_Digital_Globe.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fukushima_nuclear_accident",
+    "matched": "Fukushima nuclear accident"
+  },
+  "Galaxies Beyond the Milky Way": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/HarlowShapley-crop.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Great_Debate_(astronomy)",
+    "matched": "Great Debate (astronomy)"
+  },
   "Galileo's Telescope": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-500px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Galileo_Galilei",
     "matched": "Galileo Galilei"
+  },
+  "Gandhi's Salt March": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Marche_sel.jpg/500px-Marche_sel.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Salt_March",
+    "matched": "Salt March"
   },
   "Generative AI": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.png/500px-Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.png",
@@ -854,6 +1244,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Genpei_War",
     "matched": "Genpei War"
   },
+  "German Reunification": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/500px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/German_reunification",
+    "matched": "German reunification"
+  },
   "Ghana Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ghana_empire_map.png/500px-Ghana_empire_map.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Ghana_Empire",
@@ -863,6 +1258,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg/500px-William_of_Orange_III_and_his_Dutch_army_land_in_Brixham%2C_1688.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Glorious_Revolution",
     "matched": "Glorious Revolution"
+  },
+  "Godel's Incompleteness Theorems": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
+    "matched": "Gödel's incompleteness theorems"
+  },
+  "Good Friday Agreement": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Good_Friday_Agreement",
+    "matched": "Good Friday Agreement"
   },
   "Goryeo Dynasty": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Koryo_map.png",
@@ -884,10 +1289,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
     "matched": "First observation of gravitational waves"
   },
+  "Great Comet of 1680": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Staartster_boven_Alkmaar%2C_1681%2C_RP-T-00-341.jpg/500px-Staartster_boven_Alkmaar%2C_1681%2C_RP-T-00-341.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Great_Comet_of_1680",
+    "matched": "Great Comet of 1680"
+  },
+  "Great Comet of 1811": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Comet_of_1811.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Great_Comet_of_1811",
+    "matched": "Great Comet of 1811"
+  },
+  "Great Comet of 1843": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Great_Comet_of_1843_%28cropped%29.jpg/500px-Great_Comet_of_1843_%28cropped%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Great_Comet_of_1843",
+    "matched": "Great Comet of 1843"
+  },
   "Great Depression": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone%2C_02-1931_-_NARA_-_541927.jpg/500px-Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone%2C_02-1931_-_NARA_-_541927.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Great_Depression",
     "matched": "Great Depression"
+  },
+  "Great Leap Forward": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Great_Leap_Forward",
+    "matched": "Great Leap Forward"
   },
   "Great Oxidation Event": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Precambrian_Evolution_of_Life.png/500px-Precambrian_Evolution_of_Life.png",
@@ -919,6 +1344,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Greek_tragedy",
     "matched": "Greek tragedy"
   },
+  "Gulf War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/USAF_F-16A_F-15C_F-15E_Desert_Storm_edit2.jpg/500px-USAF_F-16A_F-15C_F-15E_Desert_Storm_edit2.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Gulf_War",
+    "matched": "Gulf War"
+  },
   "Gunpowder Invented": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Black_Powder-1.JPG/500px-Black_Powder-1.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Gunpowder",
@@ -944,6 +1374,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
     "matched": "Göbekli Tepe"
   },
+  "HIV Identified": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/HIV-budding-Color.jpg/500px-HIV-budding-Color.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/HIV",
+    "matched": "HIV"
+  },
+  "HIV/AIDS Epidemic Recognized": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Red_Ribbon.svg/500px-Red_Ribbon.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/HIV/AIDS",
+    "matched": "HIV/AIDS"
+  },
   "Haitian Revolution": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg/500px-Incendie_de_la_Plaine_du_Cap._Massacre_des_Blancs_par_les_esclaves_noirs_r%C3%A9volt%C3%A9s._France_militaire._Martinet_et_Masson.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Haitian_Revolution",
@@ -958,6 +1398,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Han_Dynasty_2_BC_%28cropped%29.svg/500px-Han_Dynasty_2_BC_%28cropped%29.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Han_dynasty",
     "matched": "Han dynasty"
+  },
+  "Handover of Hong Kong": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Image_shows_the_Union_and_Chinese_Flags_together._MOD_45157410.jpg/500px-Image_shows_the_Union_and_Chinese_Flags_together._MOD_45157410.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Handover_of_Hong_Kong",
+    "matched": "Handover of Hong Kong"
   },
   "Hangul Created": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Hangul_chosongul_fontembed.svg/500px-Hangul_chosongul_fontembed.svg.png",
@@ -989,10 +1434,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Heian_period",
     "matched": "Heian period"
   },
+  "Heisenberg's Uncertainty Principle": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Bundesarchiv_Bild183-R57262%2C_Werner_Heisenberg.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+    "matched": "Uncertainty principle"
+  },
   "Hernán Cortés Lands in Mexico": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png/500px-Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
     "matched": "Spanish conquest of the Aztec Empire"
+  },
+  "Higgs Boson Discovered": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Candidate_Higgs_Events_in_ATLAS_and_CMS.png/500px-Candidate_Higgs_Events_in_ATLAS_and_CMS.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Higgs_boson",
+    "matched": "Higgs boson"
   },
   "High Renaissance Masters": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Raffael_Stanza_della_Segnatura.jpg/500px-Raffael_Stanza_della_Segnatura.jpg",
@@ -1003,6 +1458,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hippocrates.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Hippocrates",
     "matched": "Hippocrates"
+  },
+  "Hitler's Rise to Power": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Hitler_as_young_man.jpg/500px-Hitler_as_young_man.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power",
+    "matched": "Adolf Hitler's rise to power"
   },
   "Hittite Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Empire_of_the_Hitties.png/500px-Empire_of_the_Hitties.png",
@@ -1044,6 +1504,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Hubble_Deep_Field",
     "matched": "Hubble Deep Field"
   },
+  "Hubble Discovers the Expanding Universe": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Raisinbread.gif/500px-Raisinbread.gif",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hubble%27s_law",
+    "matched": "Hubble's law"
+  },
+  "Hubble Space Telescope Launched": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hubble_2009_close-up_2.jpg/500px-Hubble_2009_close-up_2.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+    "matched": "Hubble Space Telescope"
+  },
   "Human Genome Sequenced": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Logo_HGP.jpg/500px-Logo_HGP.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Human_Genome_Project",
@@ -1053,6 +1523,21 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Schlacht_von_Azincourt.jpg/500px-Schlacht_von_Azincourt.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
     "matched": "Hundred Years' War"
+  },
+  "Hungarian Revolution of 1956": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Hungarian_Revolution_of_1956_collage.jpg/500px-Hungarian_Revolution_of_1956_collage.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956",
+    "matched": "Hungarian Revolution of 1956"
+  },
+  "Huronian Glaciation": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Snowball_Huronian.jpg/500px-Snowball_Huronian.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Huronian_glaciation",
+    "matched": "Huronian glaciation"
+  },
+  "Hurricane Katrina": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Katrina_2005-08-28_1700Z.jpg/500px-Katrina_2005-08-28_1700Z.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hurricane_Katrina",
+    "matched": "Hurricane Katrina"
   },
   "Ibn Battuta's Travels": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt%2C_a_painting_by_Hippolyte_Leon_Benett..jpg",
@@ -1089,10 +1574,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Indian_independence",
     "matched": "Indian independence"
   },
+  "Indian Ocean Tsunami": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg/500px-US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami",
+    "matched": "2004 Indian Ocean earthquake and tsunami"
+  },
   "Indian Rebellion of 1857": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Indian_Rebellion_of_1857.jpg/500px-Indian_Rebellion_of_1857.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
     "matched": "Indian Rebellion of 1857"
+  },
+  "Indonesian National Revolution": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Indonesia_declaration_of_independence_17_August_1945.jpg/500px-Indonesia_declaration_of_independence_17_August_1945.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Indonesian_National_Revolution",
+    "matched": "Indonesian National Revolution"
   },
   "Indus Valley Civilization": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png/500px-Indus_Valley_Civilization%2C_Mature_Phase_%282600-1900_BCE%29.png",
@@ -1129,10 +1624,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Transistor",
     "matched": "Transistor"
   },
+  "Iran Hostage Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Iran_hostage_crisis_-_Iraninan_students_comes_up_U.S._embassy_in_Tehran.jpg/500px-Iran_hostage_crisis_-_Iraninan_students_comes_up_U.S._embassy_in_Tehran.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Iran_hostage_crisis",
+    "matched": "Iran hostage crisis"
+  },
+  "Iran-Iraq War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Chemical_weapon1.jpg/500px-Chemical_weapon1.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Iran%E2%80%93Iraq_War",
+    "matched": "Iran–Iraq War"
+  },
   "Iranian Revolution": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mass_demonstration_in_Iran%2C_date_unknown.jpg/500px-Mass_demonstration_in_Iran%2C_date_unknown.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Iranian_Revolution",
     "matched": "Iranian Revolution"
+  },
+  "Iraq War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/UStanks_baghdad_2003.JPEG/500px-UStanks_baghdad_2003.JPEG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Iraq_War",
+    "matched": "Iraq War"
+  },
+  "Irish War of Independence": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Hogan%27s_Flying_Column.gif/500px-Hogan%27s_Flying_Column.gif",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Irish_War_of_Independence",
+    "matched": "Irish War of Independence"
   },
   "Iron Metallurgy Spreads": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/HMB_Keltengrab_M%C3%BCnsingen-Rain_Grab_91.jpg/500px-HMB_Keltengrab_M%C3%BCnsingen-Rain_Grab_91.jpg",
@@ -1144,10 +1659,25 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Islamic_Golden_Age",
     "matched": "Islamic Golden Age"
   },
+  "Israel-Hamas War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/October_2023_Gaza%E2%88%92Israel_conflict.svg/500px-October_2023_Gaza%E2%88%92Israel_conflict.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Gaza_war",
+    "matched": "Gaza war"
+  },
   "JWST First Images": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/JWST_spacecraft_model_3.png/500px-JWST_spacecraft_model_3.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
     "matched": "James Webb Space Telescope"
+  },
+  "Jallianwala Bagh Massacre": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Jallianwala_Bagh_in_Day_light.JPG/500px-Jallianwala_Bagh_in_Day_light.JPG",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Jallianwala_Bagh_massacre",
+    "matched": "Jallianwala Bagh massacre"
+  },
+  "Japanese Invasion of Manchuria": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Japanese_troops_entering_Tsitsihar.jpg/500px-Japanese_troops_entering_Tsitsihar.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Japanese_invasion_of_Manchuria",
+    "matched": "Japanese invasion of Manchuria"
   },
   "Jenner's Smallpox Vaccine": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Smallpox_vaccine.jpg/500px-Smallpox_vaccine.jpg",
@@ -1168,6 +1698,16 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Ancient_Provinces_of_Japan_Ryoseikoku_Map.png/500px-Ancient_Provinces_of_Japan_Ryoseikoku_Map.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Kamakura_shogunate",
     "matched": "Kamakura shogunate"
+  },
+  "Kekule's Benzene Ring": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Frkekul%C3%A9.jpg/500px-Frkekul%C3%A9.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/August_Kekul%C3%A9",
+    "matched": "August Kekulé"
+  },
+  "Kepler Hunts Exoplanets": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Kepler_Space_Telescope_spacecraft_model_2.png/500px-Kepler_Space_Telescope_spacecraft_model_2.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kepler_space_telescope",
+    "matched": "Kepler space telescope"
   },
   "Kepler's Supernova (SN 1604)": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Keplers_supernova.jpg/500px-Keplers_supernova.jpg",
@@ -1209,10 +1749,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Robert_Koch",
     "matched": "Robert Koch"
   },
+  "Korean War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Chosin.jpg/500px-Chosin.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Korean_War",
+    "matched": "Korean War"
+  },
   "Kublai Khan Founds Yuan": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Yuan_Dynasty_revised.png/500px-Yuan_Dynasty_revised.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Yuan_dynasty",
     "matched": "Yuan dynasty"
+  },
+  "Lahore Resolution": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/All_India_Muslim_League_Working_Committee_Lahore_1940.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lahore_Resolution",
+    "matched": "Lahore Resolution"
   },
   "Laozi and Daoism": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Laozi_%28Chinese_characters%29.svg/500px-Laozi_%28Chinese_characters%29.svg.png",
@@ -1224,15 +1774,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Lapita_culture",
     "matched": "Lapita culture"
   },
+  "Large Hadron Collider Starts Up": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/LHC.svg/500px-LHC.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
+    "matched": "Large Hadron Collider"
+  },
   "Last Glacial Maximum": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/CLIMAP.jpg/500px-CLIMAP.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
     "matched": "Last Glacial Maximum"
   },
+  "Late Bronze Age Collapse": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Bronze_Age_End.svg/500px-Bronze_Age_End.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse",
+    "matched": "Late Bronze Age collapse"
+  },
   "Late Devonian Extinction": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Extinction_intensity.svg/500px-Extinction_intensity.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Late_Devonian_mass_extinction",
     "matched": "Late Devonian mass extinction"
+  },
+  "Late Heavy Bombardment": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Precambrian_Evolution_of_Life.png/500px-Precambrian_Evolution_of_Life.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Late_Heavy_Bombardment",
+    "matched": "Late Heavy Bombardment"
   },
   "Latin American Independence": {
     "imageUrl": null,
@@ -1244,10 +1809,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Euro",
     "matched": "Euro"
   },
+  "Lavoisier and the Chemical Revolution": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Affinity-table.jpg/500px-Affinity-table.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Chemical_revolution",
+    "matched": "Chemical revolution"
+  },
   "Laws of Thermodynamics": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Carnot_heat_engine_2.svg/500px-Carnot_heat_engine_2.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Laws_of_thermodynamics",
     "matched": "Laws of thermodynamics"
+  },
+  "Leeuwenhoek Observes Microorganisms": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg/500px-Anthonie_van_Leeuwenhoek_%281632-1723%29._Natuurkundige_te_Delft_Rijksmuseum_SK-A-957.jpeg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek",
+    "matched": "Antonie van Leeuwenhoek"
   },
   "Leonardo da Vinci Paints the Mona Lisa": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_natural_color.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_natural_color.jpg",
@@ -1259,6 +1834,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
     "matched": "Library of Ashurbanipal"
   },
+  "Libyan Civil War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Libyan_Civil_War_in_October_2011_%2809%29.jpg/500px-Libyan_Civil_War_in_October_2011_%2809%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Libyan_civil_war_(2011)",
+    "matched": "Libyan civil war (2011)"
+  },
   "Life of Jesus": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Maest_001_duccio_siena_duomo.jpg/500px-Maest_001_duccio_siena_duomo.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Life_of_Jesus",
@@ -1269,10 +1849,25 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Carl_Linnaeus",
     "matched": "Carl Linnaeus"
   },
+  "Live Aid": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Live_Aid",
+    "matched": "Live Aid"
+  },
+  "Local Group Assembles": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Local_Group_and_nearest_galaxies.jpg/500px-Local_Group_and_nearest_galaxies.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Local_Group",
+    "matched": "Local Group"
+  },
   "Louisiana Purchase": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Louisiana_Purchase.png/500px-Louisiana_Purchase.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
     "matched": "Louisiana Purchase"
+  },
+  "Lucy and Australopithecus": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg/500px-Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lucy_(hominid)",
+    "matched": "Lucy (hominid)"
   },
   "Maastricht Treaty Creates the EU": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/GER_%E2%80%94_BY_%E2%80%94_Regensburg_-_Donaumarkt_1_%28Museum_der_Bayerischen_Geschichte%3B_Vertrag_von_Maastricht%29_%28cropped%29.JPG/500px-GER_%E2%80%94_BY_%E2%80%94_Regensburg_-_Donaumarkt_1_%28Museum_der_Bayerischen_Geschichte%3B_Vertrag_von_Maastricht%29_%28cropped%29.JPG",
@@ -1324,10 +1919,25 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Guglielmo_Marconi",
     "matched": "Guglielmo Marconi"
   },
+  "Mau Mau Uprising": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/KAR_Mau_Mau.jpg/500px-KAR_Mau_Mau.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Mau_Mau_rebellion",
+    "matched": "Mau Mau rebellion"
+  },
   "Maurya Empire & Ashoka": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Maurya_Empire%2C_c.250_BCE_network_model_v01.png/500px-Maurya_Empire%2C_c.250_BCE_network_model_v01.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Maurya_Empire",
     "matched": "Maurya Empire"
+  },
+  "Maxwell's Equations Unify Electromagnetism": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/A_Dynamical_Theory_of_the_Electromagnetic_Field",
+    "matched": "A Dynamical Theory of the Electromagnetic Field"
+  },
+  "May Fourth Movement": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Chinese_protestors_march_against_the_Treaty_of_Versailles_%28May_4%2C_1919%29.jpg/500px-Chinese_protestors_march_against_the_Treaty_of_Versailles_%28May_4%2C_1919%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/May_Fourth_Movement",
+    "matched": "May Fourth Movement"
   },
   "Mayflower and Plymouth Colony": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Copyrighted_and_Published_by_A_S_Burbank%2C_The_Mayflower_at_Sea_%28NBY_21340%29.jpg/500px-Copyrighted_and_Published_by_A_S_Burbank%2C_The_Mayflower_at_Sea_%28NBY_21340%29.jpg",
@@ -1344,10 +1954,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Meiji_Restoration",
     "matched": "Meiji Restoration"
   },
+  "Mendel's Laws of Inheritance": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Gregor_Mendel_2.jpg/500px-Gregor_Mendel_2.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Gregor_Mendel",
+    "matched": "Gregor Mendel"
+  },
   "Mendeleev's Periodic Table": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Colour_18-col_PT_with_labels.svg/500px-Colour_18-col_PT_with_labels.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Periodic_table",
     "matched": "Periodic table"
+  },
+  "Messinian Salinity Crisis": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Inserciomamifers.jpg/500px-Inserciomamifers.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Messinian_salinity_crisis",
+    "matched": "Messinian salinity crisis"
   },
   "Mexican Revolution": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Decena_tr%C3%A1gica.JPG/500px-Decena_tr%C3%A1gica.JPG",
@@ -1358,6 +1978,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_%28brightened%29.jpg/500px-Sistine_Chapel_ceiling_02_%28brightened%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
     "matched": "Sistine Chapel ceiling"
+  },
+  "Michelson-Morley Experiment": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Michelson_morley_experiment_1887.jpg/500px-Michelson_morley_experiment_1887.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Michelson%E2%80%93Morley_experiment",
+    "matched": "Michelson–Morley experiment"
   },
   "Milky Way Forms": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/500px-ESO-VLT-Laser-phot-33a-07.jpg",
@@ -1399,6 +2024,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
     "matched": "Siege of Baghdad"
   },
+  "Montreal Protocol": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Ozone_Hole_2024_Update.webp/500px-Ozone_Hole_2024_Update.webp.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Montreal_Protocol",
+    "matched": "Montreal Protocol"
+  },
   "Moon Landing": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Moon_Soft_Landings.svg/500px-Moon_Soft_Landings.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Moon_landing",
@@ -1419,6 +2049,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Multicellular_organism",
     "matched": "Multicellular organism"
   },
+  "Munich Agreement": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg/500px-Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Munich_Agreement",
+    "matched": "Munich Agreement"
+  },
   "Mycenaean Greece Flourishes": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Mycenaean_World_en.png/500px-Mycenaean_World_en.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Mycenaean_Greece",
@@ -1429,10 +2064,25 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/M%C4%81ori_people",
     "matched": "Māori people"
   },
+  "NAFTA Takes Effect": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/NAFTA_logo.svg/500px-NAFTA_logo.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement",
+    "matched": "North American Free Trade Agreement"
+  },
   "Nalanda University": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg/500px-Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Nalanda_mahavihara",
     "matched": "Nalanda mahavihara"
+  },
+  "Nanjing Massacre": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Nanking_bodies_1937.jpg/500px-Nanking_bodies_1937.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nanjing_Massacre",
+    "matched": "Nanjing Massacre"
+  },
+  "Napier Invents Logarithms": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/John_Napier_of_Merchiston%2C_1616.jpg/500px-John_Napier_of_Merchiston%2C_1616.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/John_Napier",
+    "matched": "John Napier"
   },
   "Napoleon's Coup": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg/500px-Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg",
@@ -1449,15 +2099,35 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Nazca_lines",
     "matched": "Nazca lines"
   },
+  "Neanderthals Appear": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Neanderthal_at_AMNH.jpg/500px-Neanderthal_at_AMNH.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Neanderthal",
+    "matched": "Neanderthal"
+  },
   "Neo-Assyrian Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Map_of_Assyria.png/500px-Map_of_Assyria.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire",
     "matched": "Neo-Assyrian Empire"
   },
+  "Newgrange Passage Tomb": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Irelands_history.jpg/500px-Irelands_history.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Newgrange",
+    "matched": "Newgrange"
+  },
   "Newton's Principia": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Newton%27s_Principia_title_page.png/500px-Newton%27s_Principia_title_page.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica",
     "matched": "Philosophiæ Naturalis Principia Mathematica"
+  },
+  "Nigerian Civil War (Biafra)": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Godwin_Alabi-Isama1.jpg/500px-Godwin_Alabi-Isama1.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nigerian_Civil_War",
+    "matched": "Nigerian Civil War"
+  },
+  "Nixon's Visit to China": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/President_Richard_Nixon_and_Premier_Chou_En-Lai_Shake_Hands_at_the_Nixons%27_Arrival_in_Peking%2C_China_-_DPLA_-_315dbcc0e8b46e1bc678fde12bef9eb8.jpg/500px-President_Richard_Nixon_and_Premier_Chou_En-Lai_Shake_Hands_at_the_Nixons%27_Arrival_in_Peking%2C_China_-_DPLA_-_315dbcc0e8b46e1bc678fde12bef9eb8.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/1972_visit_by_Richard_Nixon_to_China",
+    "matched": "1972 visit by Richard Nixon to China"
   },
   "Nok Culture": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Verbreitung_Nok-Kultur-en.png/500px-Verbreitung_Nok-Kultur-en.png",
@@ -1499,10 +2169,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Old_Assyrian_period",
     "matched": "Old Assyrian period"
   },
+  "Oldest Cave Art in Europe": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Cueva_del_Castillo_interior.jpg/500px-Cueva_del_Castillo_interior.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cave_of_El_Castillo",
+    "matched": "Cave of El Castillo"
+  },
   "Olmec Civilization": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Olmec_Heartland_Overview_4.svg/500px-Olmec_Heartland_Overview_4.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Olmecs",
     "matched": "Olmecs"
+  },
+  "Oort Cloud and Kuiper Belt Form": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/PIA17046_-_Voyager_1_Goes_Interstellar.jpg/500px-PIA17046_-_Voyager_1_Goes_Interstellar.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Oort_cloud",
+    "matched": "Oort cloud"
   },
   "Oracle Bone Script": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg/500px-Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg",
@@ -1513,6 +2193,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Extinction_intensity.svg/500px-Extinction_intensity.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Late_Ordovician_mass_extinction",
     "matched": "Late Ordovician mass extinction"
+  },
+  "Oslo Accords": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bill_Clinton%2C_Yitzhak_Rabin%2C_Yasser_Arafat_at_the_White_House_1993-09-13.jpg/500px-Bill_Clinton%2C_Yitzhak_Rabin%2C_Yasser_Arafat_at_the_White_House_1993-09-13.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Oslo_Accords",
+    "matched": "Oslo Accords"
   },
   "Ottoman Empire Founded": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/500px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png",
@@ -1538,6 +2223,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Mollweide_Paleographic_Map_of_Earth%2C_250_Ma_%28Olenekian_Age%29.png/500px-Mollweide_Paleographic_Map_of_Earth%2C_250_Ma_%28Olenekian_Age%29.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Pangaea",
     "matched": "Pangaea"
+  },
+  "Paris Agreement": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/ParisAgreement.svg/500px-ParisAgreement.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Paris_Agreement",
+    "matched": "Paris Agreement"
   },
   "Parthian Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Map_of_the_Parthian_Empire_under_Mithridates_II.svg/500px-Map_of_the_Parthian_Empire_under_Mithridates_II.svg.png",
@@ -1609,6 +2299,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire",
     "matched": "Spanish conquest of the Inca Empire"
   },
+  "Planck Introduces the Quantum": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Black_body.svg/500px-Black_body.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Planck%27s_law",
+    "matched": "Planck's law"
+  },
   "Plants Colonize Land": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg/500px-Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Embryophyte",
@@ -1619,10 +2314,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Platonic_Academy",
     "matched": "Platonic Academy"
   },
+  "Polio Vaccine": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Poliodrops.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Polio_vaccine",
+    "matched": "Polio vaccine"
+  },
   "Powered Flight": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/500px-First_flight2.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Wright_Flyer",
     "matched": "Wright Flyer"
+  },
+  "Prague Spring": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/10_Soviet_Invasion_of_Czechoslovakia_-_Flickr_-_The_Central_Intelligence_Agency.jpg/500px-10_Soviet_Invasion_of_Czechoslovakia_-_Flickr_-_The_Central_Intelligence_Agency.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Prague_Spring",
+    "matched": "Prague Spring"
   },
   "Prince Shōtoku's Reforms": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sh%C5%8Dtoku_Taishi_Sh%C5%8Dmanky%C5%8D_K%C5%8Dsan.jpg/500px-Sh%C5%8Dtoku_Taishi_Sh%C5%8Dmanky%C5%8D_K%C5%8Dsan.jpg",
@@ -1654,10 +2359,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Qing_dynasty",
     "matched": "Qing dynasty"
   },
+  "Quantum Mechanics Formulated": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Hydrogen_Density_Plots.png/500px-Hydrogen_Density_Plots.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+    "matched": "Quantum mechanics"
+  },
+  "Quasars Identified": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Best_image_of_bright_quasar_3C_273_%2810953173335%29.jpg/500px-Best_image_of_bright_quasar_3C_273_%2810953173335%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/3C_273",
+    "matched": "3C 273"
+  },
+  "Quaternary Megafauna Extinction": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Ice_age_fauna_of_northern_Spain_-_Mauricio_Ant%C3%B3n.jpg/500px-Ice_age_fauna_of_northern_Spain_-_Mauricio_Ant%C3%B3n.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Late_Pleistocene_extinctions",
+    "matched": "Late Pleistocene extinctions"
+  },
   "Rajendra Chola's Naval Reach": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Rajendra_Chola_%28cropped%29.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Rajendra_I",
     "matched": "Rajendra I"
+  },
+  "Rediscovery of Machu Picchu": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/500px-Machu_Picchu%2C_2023_%28012%29.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Machu_Picchu",
+    "matched": "Machu Picchu"
   },
   "Reign of Akbar": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Govardhan._Akbar_With_Lion_and_Calf_ca._1630%2C_Metmuseum_%28cropped%29.jpg/500px-Govardhan._Akbar_With_Lion_and_Calf_ca._1630%2C_Metmuseum_%28cropped%29.jpg",
@@ -1679,6 +2404,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Reign_of_Terror",
     "matched": "Reign of Terror"
   },
+  "Reusable Rockets: Falcon 9 Landing": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Falcon_9_logo.svg/500px-Falcon_9_logo.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Falcon_9",
+    "matched": "Falcon 9"
+  },
   "Revolutions of 1848": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Horace_Vernet-Barricade_rue_Soufflot.jpg/500px-Horace_Vernet-Barricade_rue_Soufflot.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
@@ -1699,6 +2429,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/House_of_Medici",
     "matched": "House of Medici"
   },
+  "Roe v. Wade": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Roe_v._Wade",
+    "matched": "Roe v. Wade"
+  },
   "Roman Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Roman_Empire_Trajan_117AD.png/500px-Roman_Empire_Trajan_117AD.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Roman_Empire",
@@ -1709,6 +2444,21 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Roman_Republic",
     "matched": "Roman Republic"
   },
+  "Russian Annexation of Crimea": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/%D0%9A%D1%80%D1%8B%D0%BC%2C_%D0%92%D0%B0%D1%80%D0%BB%D0%B0%D0%BC%D0%BE%D0%B2%2C_%D0%BC%D0%B0%D1%80%D1%82_2014%2C_25.jpg/500px-%D0%9A%D1%80%D1%8B%D0%BC%2C_%D0%92%D0%B0%D1%80%D0%BB%D0%B0%D0%BC%D0%BE%D0%B2%2C_%D0%BC%D0%B0%D1%80%D1%82_2014%2C_25.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/2014_Russian_annexation_of_Crimea",
+    "matched": "2014 Russian annexation of Crimea"
+  },
+  "Russian Civil War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/CWRArticleImage.jpg/500px-CWRArticleImage.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Russian_Civil_War",
+    "matched": "Russian Civil War"
+  },
+  "Russian Invasion of Ukraine": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/2022_Russian_invasion_of_Ukraine.svg/500px-2022_Russian_invasion_of_Ukraine.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
+    "matched": "Russo-Ukrainian war (2022–present)"
+  },
   "Russian Revolution": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg/500px-%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%B3_%D0%BD%D0%B0_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B5_%281917%29.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Russian_Revolution",
@@ -1718,6 +2468,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/RUSSOJAPANESEWARIMAGE.jpg/500px-RUSSOJAPANESEWARIMAGE.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Russo-Japanese_War",
     "matched": "Russo-Japanese War"
+  },
+  "Rutherford's Nuclear Atom": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Rutherford_scattering_experiments",
+    "matched": "Rutherford scattering experiments"
   },
   "Rwandan Genocide": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Nyamata_Memorial_Site_13.jpg/500px-Nyamata_Memorial_Site_13.jpg",
@@ -1749,15 +2504,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sasanian_Empire",
     "matched": "Sasanian Empire"
   },
+  "Schrodinger's Wave Equation": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+    "matched": "Schrödinger equation"
+  },
   "Scramble for Africa": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/African-civilizations-map-pre-colonial.svg/500px-African-civilizations-map-pre-colonial.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Scramble_for_Africa",
     "matched": "Scramble for Africa"
   },
+  "Second Congo War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/DRC_raped_women.jpg/500px-DRC_raped_women.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Second_Congo_War",
+    "matched": "Second Congo War"
+  },
   "Second Punic War and Hannibal": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Map_of_Rome_and_Carthage_at_the_start_of_the_Second_Punic_War.svg/500px-Map_of_Rome_and_Carthage_at_the_start_of_the_Second_Punic_War.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Second_Punic_War",
     "matched": "Second Punic War"
+  },
+  "Second Sino-Japanese War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg/500px-Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War",
+    "matched": "Second Sino-Japanese War"
   },
   "Second Vatican Council": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Konzilseroeffnung_2.jpg/500px-Konzilseroeffnung_2.jpg",
@@ -1789,6 +2559,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Shang_dynasty",
     "matched": "Shang dynasty"
   },
+  "Shannon Founds Information Theory": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/The_Mathematical_Theory_Of_Communication_title_page.jpg/500px-The_Mathematical_Theory_Of_Communication_title_page.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
+    "matched": "A Mathematical Theory of Communication"
+  },
+  "Sharpeville Massacre": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sharpeville_massacre.jpg/500px-Sharpeville_massacre.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sharpeville_massacre",
+    "matched": "Sharpeville massacre"
+  },
   "Siege of Vienna": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Siege_of_Vienna",
@@ -1803,6 +2583,11 @@
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Potos%25C3%25AD",
     "matched": "Potos%C3%AD"
+  },
+  "Sinking of the Titanic": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/St%C3%B6wer_Titanic.jpg/500px-St%C3%B6wer_Titanic.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+    "matched": "Sinking of the Titanic"
   },
   "Six-Day War": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/6DayWarEnglish.png/500px-6DayWarEnglish.png",
@@ -1819,6 +2604,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
     "matched": "Formation and evolution of the Solar System"
   },
+  "Solidarity Movement in Poland": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)",
+    "matched": "Solidarity (Polish trade union)"
+  },
   "Solon's Reforms in Athens": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Ignoto%2C_c.d._solone%2C_replica_del_90_dc_ca_da_orig._greco_del_110_ac._ca%2C_6143.JPG/500px-Ignoto%2C_c.d._solone%2C_replica_del_90_dc_ca_da_orig._greco_del_110_ac._ca%2C_6143.JPG",
     "sourceUrl": "https://en.wikipedia.org/wiki/Solon",
@@ -1834,6 +2624,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Songhai_Empire",
     "matched": "Songhai Empire"
   },
+  "Soviet-Afghan War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Mortar_attack_on_Shigal_Tarna_garrison%2C_Kunar_Province%2C_87.jpg/500px-Mortar_attack_on_Shigal_Tarna_garrison%2C_Kunar_Province%2C_87.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War",
+    "matched": "Soviet–Afghan War"
+  },
   "Space Age Begins": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/500px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Sputnik_1",
@@ -1843,6 +2638,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%D0%98%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_11_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B1%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0_%D0%B2_%D0%B1%D0%BE%D1%8E_%D0%BF%D0%BE%D0%B4_%D0%91%D0%B5%D0%BB%D1%8C%D1%87%D0%B8%D1%82%D0%B5._1937-edit.jpg/500px-%D0%98%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_11_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B1%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0_%D0%B2_%D0%B1%D0%BE%D1%8E_%D0%BF%D0%BE%D0%B4_%D0%91%D0%B5%D0%BB%D1%8C%D1%87%D0%B8%D1%82%D0%B5._1937-edit.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Spanish_Civil_War",
     "matched": "Spanish Civil War"
+  },
+  "Sri Lankan Civil War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sri_Lanka_North_Eastern_Province_locator_map.svg/500px-Sri_Lanka_North_Eastern_Province_locator_map.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sri_Lankan_civil_war",
+    "matched": "Sri Lankan civil war"
   },
   "Srivijaya Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Srivijaya_Empire.svg/500px-Srivijaya_Empire.svg.png",
@@ -1894,6 +2694,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Swahili_coast",
     "matched": "Swahili coast"
   },
+  "Syrian Civil War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bombed_out_vehicles_Aleppo.jpg/500px-Bombed_out_vehicles_Aleppo.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Syrian_civil_war",
+    "matched": "Syrian civil war"
+  },
   "Taiping Rebellion": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Regaining_the_Provincial_City_Anqing2.jpg/500px-Regaining_the_Provincial_City_Anqing2.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Taiping_Rebellion",
@@ -1914,6 +2719,16 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Teotihuacan",
     "matched": "Teotihuacan"
   },
+  "Tet Offensive": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Tet_Offensive_map.png/500px-Tet_Offensive_map.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tet_Offensive",
+    "matched": "Tet Offensive"
+  },
+  "Tetrapods Move onto Land": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tetrapoda.jpg/500px-Tetrapoda.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tetrapod",
+    "matched": "Tetrapod"
+  },
   "The 2008 Financial Crisis": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/2007%25E2%2580%25932008%20financial%20crisis",
@@ -1928,6 +2743,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Khalili_Collection_Islamic_Art_sci_0430_back.jpg/500px-Khalili_Collection_Islamic_Art_sci_0430_back.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Astrolabe",
     "matched": "Astrolabe"
+  },
+  "The Azolla Event": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Azolla_filiculoides_MUN.jpg/500px-Azolla_filiculoides_MUN.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Azolla_event",
+    "matched": "Azolla event"
   },
   "The Bhagavad Gita": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter_1.20.21.jpg/500px-BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter_1.20.21.jpg",
@@ -1959,6 +2779,21 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/First_Crusade",
     "matched": "First Crusade"
   },
+  "The Deccan Traps Erupt": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/India_Geology_Zones.jpg/500px-India_Geology_Zones.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Deccan_Traps",
+    "matched": "Deccan Traps"
+  },
+  "The Denisovans": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Homo_longi_holotype.jpg/500px-Homo_longi_holotype.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Denisovan",
+    "matched": "Denisovan"
+  },
+  "The Ediacaran Biota": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Ediacaran_ecosystem_diorama_NMNH.jpg/500px-Ediacaran_ecosystem_diorama_NMNH.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Ediacaran_biota",
+    "matched": "Ediacaran biota"
+  },
   "The Enlightenment": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Les_salons_au_XVIIIe_si%C3%A8cle_-_Histoire_Image.jpg/500px-Les_salons_au_XVIIIe_si%C3%A8cle_-_Histoire_Image.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Age_of_Enlightenment",
@@ -1969,10 +2804,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Factory_system",
     "matched": "Factory system"
   },
+  "The First Microprocessor": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Intel_C4004.jpg/500px-Intel_C4004.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Intel_4004",
+    "matched": "Intel 4004"
+  },
   "The Global Positioning System": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/GPS_Block_IIIA.jpg/500px-GPS_Block_IIIA.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Global_Positioning_System",
     "matched": "Global Positioning System"
+  },
+  "The Haber Process": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Fritz_Haber.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Haber_process",
+    "matched": "Haber process"
   },
   "The Holocaust": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Selection_on_the_ramp_at_Auschwitz-Birkenau%2C_1944_%28Auschwitz_Album%29_1b.jpg/500px-Selection_on_the_ramp_at_Auschwitz-Birkenau%2C_1944_%28Auschwitz_Album%29_1b.jpg",
@@ -2019,10 +2864,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Polymerase_chain_reaction",
     "matched": "Polymerase chain reaction"
   },
+  "The Sahara Dries Out": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Sahara_satellite_hires.jpg/500px-Sahara_satellite_hires.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/African_humid_period",
+    "matched": "African humid period"
+  },
   "The Smartphone Era": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Wikipedia_homepage_on_a_large_Android_phone%2C_2015-04-16.jpg/500px-Wikipedia_homepage_on_a_large_Android_phone%2C_2015-04-16.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Smartphone",
     "matched": "Smartphone"
+  },
+  "The Sun Joins the Main Sequence": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/The_Sun_in_white_light.jpg/500px-The_Sun_in_white_light.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sun",
+    "matched": "Sun"
   },
   "The Tale of Genji": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Genji_emaki_01003_002.jpg/500px-Genji_emaki_01003_002.jpg",
@@ -2033,6 +2888,11 @@
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/The_Telegraph",
     "matched": "The Telegraph"
+  },
+  "The Turing Machine": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Turing_Machine_Model_Davey_2012.jpg/500px-Turing_Machine_Model_Davey_2012.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Turing_machine",
+    "matched": "Turing machine"
   },
   "The Upanishads": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Guru_and_DiscipleI.jpg/500px-Guru_and_DiscipleI.jpg",
@@ -2053,6 +2913,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Carl_Friedrich_Lessing_-_The_Siege_%28Defense_of_a_Church_Courtyard_During_the_Thirty_Years%E2%80%99_War%29_-_Google_Art_Project.jpg/500px-Carl_Friedrich_Lessing_-_The_Siege_%28Defense_of_a_Church_Courtyard_During_the_Thirty_Years%E2%80%99_War%29_-_Google_Art_Project.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
     "matched": "Thirty Years' War"
+  },
+  "Thomson Discovers the Electron": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/J.J_Thomson.jpg/500px-J.J_Thomson.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/J._J._Thomson",
+    "matched": "J. J. Thomson"
   },
   "Three Kingdoms of Korea": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/5th_century_Korea.png/500px-5th_century_Korea.png",
@@ -2129,6 +2994,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Tunguska_event",
     "matched": "Tunguska event"
   },
+  "Turkish War of Independence": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg/500px-T%C3%BCrk_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_-_kolaj.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Turkish_War_of_Independence",
+    "matched": "Turkish War of Independence"
+  },
   "Tuʻi Tonga Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_Tonga_%281862-1866%29.svg/500px-Flag_of_Tonga_%281862-1866%29.svg.png",
     "sourceUrl": "https://en.wikipedia.org/wiki/Tu%CA%BBi_Tonga_Empire",
@@ -2204,6 +3074,11 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Voltaic_pile",
     "matched": "Voltaic pile"
   },
+  "Voyager 1 Enters Interstellar Space": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Voyager_spacecraft_model.png/500px-Voyager_spacecraft_model.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Voyager_1",
+    "matched": "Voyager 1"
+  },
   "Voyager Grand Tour": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Voyager_probes_with_the_outer_worlds.jpg/500px-Voyager_probes_with_the_outer_worlds.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Voyager_program",
@@ -2213,6 +3088,11 @@
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Crowd_outside_nyse.jpg/500px-Crowd_outside_nyse.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
     "matched": "Wall Street crash of 1929"
+  },
+  "War in Darfur": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Map_of_Darfur_2011.png/500px-Map_of_Darfur_2011.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/War_in_Darfur",
+    "matched": "War in Darfur"
   },
   "Wari Empire": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Map_of_Wari_and_Tiawaku.svg/500px-Map_of_Wari_and_Tiawaku.svg.png",
@@ -2224,15 +3104,30 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Warring_States_period",
     "matched": "Warring States period"
   },
+  "Watergate Scandal": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Watergate_complex.jpg/500px-Watergate_complex.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Watergate_scandal",
+    "matched": "Watergate scandal"
+  },
   "Watt's Steam Engine": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Maquina_vapor_Watt_ETSIIM.jpg/500px-Maquina_vapor_Watt_ETSIIM.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Watt_steam_engine",
     "matched": "Watt steam engine"
   },
+  "Wegener Proposes Continental Drift": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Continental_drift",
+    "matched": "Continental drift"
+  },
   "Willem Janszoon Reaches Australia": {
     "imageUrl": null,
     "sourceUrl": "https://en.wikipedia.org/wiki/Willem_Janszoon",
     "matched": "Willem Janszoon"
+  },
+  "Wohler Synthesizes Urea": {
+    "imageUrl": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/W%C3%B6hler_synthesis",
+    "matched": "Wöhler synthesis"
   },
   "World War I": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Bataille_de_Verdun_1916.jpg/500px-Bataille_de_Verdun_1916.jpg",
@@ -2264,10 +3159,20 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Yayoi_period",
     "matched": "Yayoi period"
   },
+  "Yom Kippur War": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Yom_Kippur_War_map.svg/500px-Yom_Kippur_War_map.svg.png",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Yom_Kippur_War",
+    "matched": "Yom Kippur War"
+  },
   "Younger Dryas": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Partin_2015_YD_global_map.jpg/500px-Partin_2015_YD_global_map.jpg",
     "sourceUrl": "https://en.wikipedia.org/wiki/Younger_Dryas",
     "matched": "Younger Dryas"
+  },
+  "Zhang Heng's Seismometer": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/20251004_Tomb_of_Zhang_Heng_03.jpg/500px-20251004_Tomb_of_Zhang_Heng_03.jpg",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Zhang_Heng",
+    "matched": "Zhang Heng"
   },
   "Zheng He's Voyages": {
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/2016_Malakka%2C_Stadhuys_%2809%29.jpg/500px-2016_Malakka%2C_Stadhuys_%2809%29.jpg",
