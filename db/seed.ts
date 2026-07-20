@@ -1114,6 +1114,67 @@ const STORIES: { title: string; description: string; color: string; events: stri
       "Tiwanaku Empire", "Wari Empire", "Inca Empire", "Aztec Tenochtitlan Founded",
     ],
   },
+  {
+    title: "The Cold War",
+    description: "Two superpowers, one divided world — from the ruins of 1945 through proxy wars and the Wall to the Soviet collapse.",
+    color: "#f97316",
+    events: [
+      "United Nations Founded", "Founding of NATO", "Korean War", "Building of the Berlin Wall",
+      "Cuban Missile Crisis", "Prague Spring", "Soviet-Afghan War", "Solidarity Movement in Poland",
+      "Fall of the Berlin Wall", "Dissolution of the Soviet Union",
+    ],
+  },
+  {
+    title: "The Space Age",
+    description: "In a single lifetime humanity went from the first satellite to robots among the stars and telescopes peering back to the dawn of the cosmos.",
+    color: "#6366f1",
+    events: [
+      "Space Age Begins", "First Human in Space", "Moon Landing", "Voyager Grand Tour",
+      "Hubble Space Telescope Launched", "Voyager 1 Enters Interstellar Space",
+      "Reusable Rockets: Falcon 9 Landing", "First Crewed Commercial Spaceflight", "JWST First Images",
+    ],
+  },
+  {
+    title: "The Quantum Century",
+    description: "How physics remade reality — from mysterious rays and radioactivity to the quantum world, the atom split, and the Higgs boson.",
+    color: "#06b6d4",
+    events: [
+      "Discovery of X-rays", "Curie and Radioactivity", "Planck Introduces the Quantum",
+      "Einstein's Theory of Relativity", "Rutherford's Nuclear Atom", "Bohr Model of the Atom",
+      "Quantum Mechanics Formulated", "Heisenberg's Uncertainty Principle", "Discovery of Nuclear Fission",
+      "Chicago Pile-1, First Nuclear Reactor", "Atomic Bombings of Japan", "Higgs Boson Discovered",
+    ],
+  },
+  {
+    title: "Conquering Disease",
+    description: "Humanity's long campaign against illness — from the first vaccine and germ theory to antibiotics, transplants, and the genome.",
+    color: "#22c55e",
+    events: [
+      "Jenner's Smallpox Vaccine", "Pasteur's Germ Theory", "Discovery of Insulin",
+      "Fleming Discovers Penicillin", "Polio Vaccine", "First Human Heart Transplant",
+      "Eradication of Smallpox", "HIV Identified", "Human Genome Sequenced", "mRNA Vaccines",
+    ],
+  },
+  {
+    title: "The Digital Revolution",
+    description: "From a Victorian mechanical engine to thinking machines — the computers, chips, and AI that rewired modern life.",
+    color: "#0ea5e9",
+    events: [
+      "Babbage's Analytical Engine", "The Turing Machine", "ENIAC, First Electronic Computer",
+      "Invention of the Transistor", "The Integrated Circuit", "The First Microprocessor",
+      "The Personal Computer", "Deep Blue Beats Kasparov", "AlphaGo Beats Lee Sedol", "Generative AI",
+    ],
+  },
+  {
+    title: "The Story of Life on Earth",
+    description: "Four billion years of evolution — from the first cells and the Cambrian burst through mass extinctions and dinosaurs to our own lineage.",
+    color: "#84cc16",
+    events: [
+      "First Life", "Photosynthesis Begins", "Great Oxidation Event", "Complex Cells (Eukaryotes)",
+      "Cambrian Explosion", "Plants Colonize Land", "Tetrapods Move onto Land", "Permian Mass Extinction",
+      "Age of Dinosaurs Begins", "Dinosaur Extinction", "First Mammals", "First Primates", "Hominins Diverge",
+    ],
+  },
 ];
 
 // Multi-region reach: lanes a "global" event actually touched. Drawn as a ribbon
