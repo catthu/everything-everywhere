@@ -176,6 +176,13 @@ export default function HistoryExplorer({
   const [playing, setPlaying] = useState(false);
   const [scrubbing, setScrubbing] = useState(false);
   const focusMoving = playing || scrubbing;
+  // playback speed multiplier (1 = ~11s per band sweep); read via a ref inside
+  // the rAF loop so dragging the slider retimes playback without restarting it.
+  const [playSpeed, setPlaySpeed] = useState(1);
+  const playSpeedRef = useRef(1);
+  useEffect(() => {
+    playSpeedRef.current = playSpeed;
+  }, [playSpeed]);
   const playRef = useRef<{ raf: number | null; t: number; last: number }>({
     raf: null,
     t: 0,
@@ -322,7 +329,7 @@ export default function HistoryExplorer({
       const dt = Math.min(0.05, (now - st.last) / 1000); // clamp big gaps
       st.last = now;
       const { t0, t1 } = viewportRef.current;
-      st.t += ((t1 - t0) / 11) * dt; // ~11s per sweep of the visible band
+      st.t += ((t1 - t0) / 11) * playSpeedRef.current * dt; // ~11s per sweep at 1×
       if (st.t >= t1) {
         // reached the end: settle on the final year and stop (play once)
         setCursorYear(tToYear(t1));
@@ -961,21 +968,46 @@ export default function HistoryExplorer({
                 ← Back to timeline
               </button>
               {/* play: sweep the playhead across the band, animating causal threads */}
-              <button
-                onClick={togglePlay}
-                aria-label={playing ? "Pause" : "Play through time"}
-                title={playing ? "Pause" : "Play through time — watch cause & effect unfold"}
-                className={`press absolute bottom-3 left-4 z-20 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
-                  playing
-                    ? "border-sky-400/50 bg-sky-500/20 text-sky-100"
-                    : "border-white/10 bg-slate-950/70 text-slate-200 hover:border-sky-400/40 hover:text-white"
-                }`}
-              >
-                {playing ? "⏸ Pause" : "▶ Play"}
-              </button>
+              <div className="absolute bottom-3 left-4 z-20 flex items-center gap-2">
+                <button
+                  onClick={togglePlay}
+                  aria-label={playing ? "Pause" : "Play through time"}
+                  title={playing ? "Pause" : "Play through time — watch cause & effect unfold"}
+                  className={`press flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                    playing
+                      ? "border-sky-400/50 bg-sky-500/20 text-sky-100"
+                      : "border-white/10 bg-slate-950/70 text-slate-200 hover:border-sky-400/40 hover:text-white"
+                  }`}
+                >
+                  {playing ? "⏸ Pause" : "▶ Play"}
+                </button>
+                <label className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md">
+                  <span className="text-slate-500" aria-hidden>
+                    Speed
+                  </span>
+                  <input
+                    type="range"
+                    min={0.25}
+                    max={4}
+                    step={0.25}
+                    value={playSpeed}
+                    onChange={(e) => setPlaySpeed(Number(e.target.value))}
+                    aria-label="Playback speed"
+                    title={`Playback speed: ${playSpeed}×`}
+                    className="h-1 w-20 cursor-pointer accent-sky-400"
+                  />
+                  <span className="w-8 tabular-nums text-sky-300">{playSpeed}×</span>
+                </label>
+              </div>
               <span className="pointer-events-none absolute bottom-2 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-wide text-slate-500">
                 Around the world · {formatYear(Math.round(mapFocus.yearLeft))} – {formatYear(Math.round(mapFocus.yearRight))}
               </span>
+              {/* prominent playhead year, sitting in the ocean above Antarctica */}
+              {focusMoving && cursorYear != null && (
+                <span className="pointer-events-none absolute bottom-[13%] left-1/2 z-10 -translate-x-1/2 select-none font-mono text-4xl font-bold tabular-nums text-sky-200/85 drop-shadow-[0_2px_12px_rgba(2,6,23,0.9)] md:text-5xl">
+                  {formatYear(Math.round(cursorYear))}
+                </span>
+              )}
             </div>
             <TimeScroller
               events={events}

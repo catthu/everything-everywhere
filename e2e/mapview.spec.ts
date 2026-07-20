@@ -141,3 +141,27 @@ test("the map has a play button that animates through time", async ({ page }) =>
   await expect(page.getByRole("button", { name: /Play through time/i })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("the map has a playback speed slider and a prominent playhead year", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "🗺 Map" }).click();
+  await page.waitForTimeout(500);
+
+  // the speed slider sits next to the play button and defaults to 1×
+  const slider = page.getByRole("slider", { name: /playback speed/i });
+  await expect(slider).toBeVisible();
+  await expect(page.getByText("1×")).toBeVisible();
+
+  // bumping it up changes the displayed multiplier
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByText("1.5×")).toBeVisible();
+
+  // the big playhead year (a text-4xl mono span) appears only while playing
+  const bigYear = page.locator("span.text-4xl");
+  await expect(bigYear).toHaveCount(0);
+  await page.getByRole("button", { name: /Play through time/i }).click();
+  await expect(bigYear).toBeVisible();
+  await page.getByRole("button", { name: /Pause/i }).click();
+});
