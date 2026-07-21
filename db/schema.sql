@@ -112,3 +112,15 @@ CREATE TABLE IF NOT EXISTS suggestions (
   reviewed_at TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS suggestions_status_idx ON suggestions (status);
+
+-- Generated newspaper front pages ("The World Street Journal"), cached forever
+-- per year so each issue is written at most once. mode records whether the LLM
+-- wrote it or the template fallback did (template issues regenerate when a key
+-- becomes available).
+CREATE TABLE IF NOT EXISTS papers (
+  year       BIGINT      PRIMARY KEY,
+  content    JSONB       NOT NULL,
+  mode       TEXT        NOT NULL DEFAULT 'llm', -- llm | template
+  model      TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

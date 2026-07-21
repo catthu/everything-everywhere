@@ -62,6 +62,8 @@ interface Props {
   initialConnections: Connection[];
   initialPolities: Polity[];
   initialStories: Story[];
+  /** true when the server has a newsroom key — shows the World Street Journal links. */
+  paperEnabled?: boolean;
 }
 
 export default function HistoryExplorer({
@@ -69,6 +71,7 @@ export default function HistoryExplorer({
   initialConnections,
   initialPolities,
   initialStories,
+  paperEnabled = false,
 }: Props) {
   const [events, setEvents] = useState<HistoryEvent[]>(initialEvents);
   const [connections, setConnections] = useState<Connection[]>(initialConnections);
@@ -791,6 +794,15 @@ export default function HistoryExplorer({
               >
                 📖 Stories
               </Link>
+              {paperEnabled && (
+                <Link
+                  href={cursorYear != null ? `/paper/${Math.round(cursorYear)}` : "/paper"}
+                  title="Read that morning's World Street Journal"
+                  className="border-l border-white/10 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/15"
+                >
+                  📰 Paper
+                </Link>
+              )}
             </div>
 
             {admin ? (
@@ -1191,6 +1203,7 @@ export default function HistoryExplorer({
                 }}
                 onClearRange={() => setRangeSel(null)}
                 onZoomRange={zoomToRange}
+                showPaper={paperEnabled}
               />
             )}
             </div>

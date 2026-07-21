@@ -21,5 +21,11 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    env: {
+      ...process.env,
+      // the paper feature is key-gated; a placeholder key enables it in e2e —
+      // generation then falls back to template mode (the fake key can't write)
+      ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY || "e2e-placeholder",
+    } as Record<string, string>,
   },
 });

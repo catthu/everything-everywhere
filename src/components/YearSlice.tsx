@@ -26,6 +26,8 @@ interface Props {
   onClearRange?: () => void;
   /** fly the viewport to the selected range. */
   onZoomRange?: () => void;
+  /** show the "read the paper" link (only when the server has a newsroom key). */
+  showPaper?: boolean;
 }
 
 export default function YearSlice({
@@ -37,6 +39,7 @@ export default function YearSlice({
   onClose,
   onClearRange,
   onZoomRange,
+  showPaper = false,
 }: Props) {
   const win = proximityWindow(year);
   const eventById = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
@@ -116,6 +119,18 @@ export default function YearSlice({
           <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-slate-400">
             {total}
           </span>
+          {showPaper && (
+            <a
+              href={`/paper/${Math.round(range ? (range.y0 + range.y1) / 2 : year)}`}
+              target="_blank"
+              rel="noopener"
+              aria-label="Read the paper for this date"
+              title="Read that morning's World Street Journal"
+              className="press rounded-full p-1 text-slate-400 hover:bg-white/10 hover:text-slate-100"
+            >
+              📰
+            </a>
+          )}
           <button
             onClick={onClose}
             aria-label="Close year slice"

@@ -21,6 +21,7 @@ export default async function Home() {
       initialConnections={connections}
       initialPolities={polities}
       initialStories={stories}
+      paperEnabled={!!process.env.ANTHROPIC_API_KEY}
     />
   );
 }
