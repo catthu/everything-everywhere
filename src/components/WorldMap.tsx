@@ -456,7 +456,10 @@ export default function WorldMap({
         }
         ctx.globalAlpha = 1;
       } else if (focusMoving && focusYear != null) {
-        // ANIMATED: draw only threads whose effect is near the moving playhead
+        // ANIMATED: draw only threads whose effect is near the moving playhead.
+        // Ghosted causes get a compact "Title · year" chip (deduped across a hub's
+        // many threads) so a line never originates from an anonymous dot.
+        const causeLabels = new Map<number, { x: number; y: number; title: string; year: string; alpha: number }>();
         for (const c of connections) {
           const pf = ptById.get(c.fromId);
           const pt = ptById.get(c.toId);
@@ -469,12 +472,16 @@ export default function WorldMap({
           const forward = ef.yearStart <= et.yearStart;
           const pCause = forward ? pf : pt;
           const pEffect = forward ? pt : pf;
+          const eCause = forward ? ef : et;
           const yEffect = forward ? et.yearStart : ef.yearStart;
-          const w = proximityWindow(yEffect);
-          const d = (focusYear - yEffect) / w; // 0 at the effect
-          if (d < -1.6 || d > 1.6) continue;
+          const w2 = proximityWindow(yEffect);
+          const d = (focusYear - yEffect) / w2; // 0 at the effect
+          // asymmetric life: grow in over [-1.6, 0], fade out over [0, 1] — dying
+          // exactly when the effect dot leaves the era window, so the line never
+          // points at a pin that's no longer drawn.
+          if (d < -1.6 || d > 1) continue;
           const grow = Math.max(0, Math.min(1, (d + 1.6) / 1.6)); // extend cause→effect
-          const alpha = Math.max(0, 1 - Math.abs(d) / 1.6); // fade in/out around effect
+          const alpha = d <= 0 ? 1 + d / 1.6 : 1 - d;
           if (alpha < 0.02) continue;
           const color = CONNECTION_KIND_MAP[c.kind]?.color ?? "#94a3b8";
           const cp = ctrl(pCause, pEffect);
@@ -504,7 +511,51 @@ export default function WorldMap({
             ctx.fill();
           }
           ctx.globalAlpha = 1;
+          // a cause outside the era window has no pin of its own → needs a label
+          if (!inWindow(eCause) && alpha >= 0.15) {
+            const prev = causeLabels.get(eCause.id);
+            if (!prev || prev.alpha < alpha) {
+              causeLabels.set(eCause.id, {
+                x: pCause[0],
+                y: pCause[1],
+                title: eCause.title,
+                year: formatYear(eCause.yearStart),
+                alpha,
+              });
+            }
+          }
         }
+        // single-line chips for the ghosted causes, collision-avoided; a chip that
+        // can't find space after a few nudges is skipped (extreme crowding only)
+        ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        for (const l of causeLabels.values()) {
+          const text = `${l.title} · ${l.year}`;
+          const tw = Math.min(ctx.measureText(text).width, 170);
+          const boxW = tw + 10;
+          const flip = l.x + 8 + boxW > w;
+          const bx = flip ? l.x - 8 - boxW : l.x + 8;
+          let by = l.y - 8;
+          let placed = false;
+          for (let tries = 0; tries < 4; tries++) {
+            if (!overlaps([bx, by, bx + boxW, by + 16])) {
+              placed = true;
+              break;
+            }
+            by += 18;
+          }
+          if (!placed) continue;
+          labelRects.push([bx, by, bx + boxW, by + 16]);
+          ctx.globalAlpha = Math.min(1, l.alpha + 0.15);
+          ctx.fillStyle = "rgba(2,6,23,0.7)";
+          ctx.beginPath();
+          ctx.roundRect(bx, by, boxW, 16, 4);
+          ctx.fill();
+          ctx.fillStyle = "rgba(203,213,225,0.9)";
+          ctx.fillText(text, bx + 5, by + 8, 170);
+        }
+        ctx.globalAlpha = 1;
       }
     }
 
