@@ -51,8 +51,8 @@ export default function TimeScroller({
   useEffect(() => {
     vpRef.current = viewport;
   }, [viewport]);
-  // drag sweeps out a range (x0→x1); a barely-moved drag is treated as a click.
-  const brush = useRef({ active: false, x0: 0, x1: 0, moved: false });
+  // drag scrubs the playhead; a barely-moved drag (≤3px) is treated as a tap.
+  const brush = useRef({ active: false, x0: 0, moved: false });
   const mouseX = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
 
@@ -262,7 +262,7 @@ export default function TimeScroller({
     const x = e.clientX - rect.left;
     (e.target as Element).setPointerCapture(e.pointerId);
     // drag = scrub the playhead; a plain tap (no move) just jumps there
-    brush.current = { active: true, x0: x, x1: x, moved: false };
+    brush.current = { active: true, x0: x, moved: false };
     onCursorYear(tToYear(xToT(x)));
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -280,7 +280,7 @@ export default function TimeScroller({
   };
   const onPointerUp = () => {
     if (brush.current.moved) onScrubbing?.(false);
-    brush.current = { active: false, x0: 0, x1: 0, moved: false };
+    brush.current = { active: false, x0: 0, moved: false };
     requestDraw();
   };
 
@@ -295,7 +295,7 @@ export default function TimeScroller({
         onPointerUp={onPointerUp}
         onPointerCancel={() => {
           if (brush.current.moved) onScrubbing?.(false);
-          brush.current = { active: false, x0: 0, x1: 0, moved: false };
+          brush.current = { active: false, x0: 0, moved: false };
         }}
         onPointerLeave={() => {
           mouseX.current = null;

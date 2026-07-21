@@ -174,8 +174,18 @@ test("selecting an event stops autoplay", async ({ page }) => {
   await page.getByRole("button", { name: /Play through time/i }).click();
   await expect(page.getByRole("button", { name: /Pause/i })).toBeVisible();
 
-  // clicking an event to inspect it halts the sweep
-  await page.getByRole("button", { name: /Ethiopian Solomonic Dynasty|Suleiman|Safavid/ }).first().click();
+  // clicking an event to inspect it halts the sweep. Target a centuries-long event
+  // (1270–1974) that stays in the sidebar for the whole sweep — short-lived rows can
+  // detach mid-click as the moving window re-renders the list.
+  await page.getByRole("button", { name: /Ethiopian Solomonic Dynasty/ }).first().click();
   await expect(page.getByRole("button", { name: /Pause/i })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Play through time/i })).toBeVisible();
+
+  // leaving the map also stops a running sweep (no invisible background playback)
+  await page.getByRole("button", { name: /Play through time/i }).click();
+  await expect(page.getByRole("button", { name: /Pause/i })).toBeVisible();
+  await page.getByRole("button", { name: "← Back to timeline" }).click();
+  await page.getByRole("button", { name: "🗺 Map" }).click();
+  await expect(page.getByRole("button", { name: /Play through time/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Pause/i })).toHaveCount(0);
 });

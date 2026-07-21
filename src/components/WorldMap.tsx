@@ -320,6 +320,12 @@ export default function WorldMap({
     }
     const declut = compact ? null : declutterMarks(marks, 15);
 
+    // occupied label boxes [x0,y0,x1,y1] — shared by the neighbour chips (drawn
+    // with the causal threads) and the pin labels, so neither draws over the other
+    const labelRects: [number, number, number, number][] = [];
+    const overlaps = (r: [number, number, number, number]) =>
+      labelRects.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+
     // ── causal threads ──
     // Two modes: (1) FOCUS — clicking/hovering an event traces its threads (static);
     // (2) ANIMATED — while the playhead is MOVING (scrub/autoplay), each cause→effect
@@ -408,7 +414,16 @@ export default function WorldMap({
           }
           ctx.globalAlpha = 1;
         }
-        // neighbour labels on top of all arcs: "Title" + year, with a legibility chip
+        // neighbour labels on top of all arcs: "Title" + year, with a legibility chip.
+        // Reserve the active pin's own label box first — it force-draws later, so
+        // chips must steer around it rather than the other way round.
+        const ap = ptById.get(activeId);
+        const ae = eventById.get(activeId);
+        if (ap && ae) {
+          ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
+          const aw = Math.min(ctx.measureText(ae.title).width, 130);
+          labelRects.push([ap[0] + 2, ap[1] - 9, ap[0] + aw + 14, ap[1] + 9]);
+        }
         ctx.textBaseline = "middle";
         for (const l of nbLabels) {
           ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
@@ -418,7 +433,13 @@ export default function WorldMap({
           const boxW = Math.max(tw, yw) + 12;
           const flip = l.x + l.r + 6 + boxW > w; // near the right edge → put label left
           const bx = flip ? l.x - l.r - 6 - boxW : l.x + l.r + 6;
-          const by = l.y - 15;
+          let by = l.y - 15;
+          // crowded neighbours: step the chip downward until it finds clear space
+          for (let tries = 0; tries < 5; tries++) {
+            if (!overlaps([bx, by, bx + boxW, by + 30])) break;
+            by += 33;
+          }
+          labelRects.push([bx, by, bx + boxW, by + 30]);
           ctx.globalAlpha = 1;
           ctx.fillStyle = "rgba(2,6,23,0.72)";
           ctx.beginPath();
@@ -521,7 +542,7 @@ export default function WorldMap({
     // sort so important pins (and their labels) draw last / on top
     const drawOrder = [...pins].sort((a, b) => a.ev.importance - b.ev.importance);
     const drawn: Pin[] = [];
-    const labelRects: [number, number, number, number][] = []; // occupied [x0,y0,x1,y1]
+    // pin labels reuse labelRects (declared above) so they also avoid neighbour chips
     ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
     for (const pin of drawOrder) {
       if (isOutside(pin.ev)) {

@@ -148,6 +148,13 @@ export default function HistoryExplorer({
     () => (searchIds ? expandWithParents(searchIds, events) : null),
     [searchIds, events],
   );
+  // the broad on-screen time range (the whole band viewport). A causal thread to an
+  // event OUTSIDE this range isn't drawn at all; one inside the range but outside the
+  // tight era window (mapFocus) is drawn as a ghost. Two thresholds, graceful decay.
+  const mapRange = useMemo(
+    () => ({ yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) }),
+    [viewport],
+  );
   // the map shows the SAME era-appropriate window as the "around the world" list —
   // the selected range if any, else the playhead ± the logarithmic proximity window.
   const mapFocus = useMemo(() => {
@@ -156,15 +163,8 @@ export default function HistoryExplorer({
       const w = proximityWindow(cursorYear);
       return { yearLeft: cursorYear - w, yearRight: cursorYear + w };
     }
-    return { yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) };
-  }, [rangeSel, cursorYear, viewport]);
-  // the broad on-screen time range (the whole band viewport). A causal thread to an
-  // event OUTSIDE this range isn't drawn at all; one inside the range but outside the
-  // tight era window (mapFocus) is drawn as a ghost. Two thresholds, graceful decay.
-  const mapRange = useMemo(
-    () => ({ yearLeft: tToYear(viewport.t0), yearRight: tToYear(viewport.t1) }),
-    [viewport],
-  );
+    return mapRange;
+  }, [rangeSel, cursorYear, mapRange]);
   const [view, setView] = useState<"timeline" | "map">("timeline");
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState<HistoryEvent | null>(null);
@@ -325,10 +325,11 @@ export default function HistoryExplorer({
     if (!playing) return;
     const st = playRef.current;
     const vp0 = viewportRef.current;
-    // start from the current playhead, but if it's already at/past the end,
-    // rewind to the band's start so ▶ Play always runs a full sweep.
+    // start from the current playhead, clamped into the band's visible range; if
+    // it's already at/past the end, rewind so ▶ Play always runs a full sweep.
     const start = cursorYear != null ? yearToT(cursorYear) : vp0.t0;
-    st.t = start >= vp0.t1 - (vp0.t1 - vp0.t0) * 0.02 ? vp0.t0 : start;
+    st.t =
+      start >= vp0.t1 - (vp0.t1 - vp0.t0) * 0.02 ? vp0.t0 : Math.max(start, vp0.t0);
     st.last = 0;
     let acc = 0;
     const step = (now: number) => {
@@ -451,6 +452,7 @@ export default function HistoryExplorer({
   };
   // a plain click / event pick reverts to a single moment
   const pickMoment = (yr: number) => {
+    setPlaying(false); // a deliberate jump wins over the autoplay sweep
     setRangeSel(null);
     setCursorYear(yr);
     setShowSlice(true);
@@ -466,11 +468,10 @@ export default function HistoryExplorer({
 
   // toggle autoplay; starting play clears any lingering selection so the
   // animated cause→effect threads aren't pinned to a stuck focused event.
-  const togglePlay = () =>
-    setPlaying((p) => {
-      if (!p) setSelected(null);
-      return !p;
-    });
+  const togglePlay = () => {
+    if (!playing) setSelected(null);
+    setPlaying(!playing);
+  };
 
   const onConnectionCreated = (c: Connection) => {
     setConnections((prev) => [...prev.filter((p) => p.id !== c.id), c]);
@@ -482,6 +483,13 @@ export default function HistoryExplorer({
   const locateOnMap = (e: HistoryEvent) => {
     setView("map");
     setSelected(e);
+  };
+
+  // leaving the map stops autoplay — the Play/Pause control only exists there,
+  // so a running sweep would otherwise drag the timeline cursor with no way out.
+  const goTimeline = () => {
+    setPlaying(false);
+    setView("timeline");
   };
 
   const onSaved = (e: HistoryEvent, mode: "create" | "edit") => {
@@ -761,7 +769,7 @@ export default function HistoryExplorer({
             {/* the three ways to explore, as one segmented control */}
             <div className="flex overflow-hidden rounded-lg border border-white/10">
               <button
-                onClick={() => setView("timeline")}
+                onClick={goTimeline}
                 className={`px-3 py-1.5 text-xs font-medium transition ${
                   view === "timeline" ? "bg-white/10 text-white" : "text-slate-400 hover:text-slate-200"
                 }`}
@@ -971,7 +979,7 @@ export default function HistoryExplorer({
                 focusMoving={focusMoving}
               />
               <button
-                onClick={() => setView("timeline")}
+                onClick={goTimeline}
                 className="press absolute left-4 top-4 z-20 rounded-lg border border-white/10 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-sky-400/40 hover:text-white"
               >
                 ← Back to timeline
