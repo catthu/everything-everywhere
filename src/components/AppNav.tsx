@@ -1,7 +1,17 @@
 import Link from "next/link";
+import { pool } from "@/lib/db";
 
 // Site-wide navigation bar for full pages (the explorer keeps its own toolbar).
-export default function AppNav({ active }: { active?: "timeline" | "stories" | "paper" }) {
+export default async function AppNav({ active }: { active?: "timeline" | "stories" | "paper" }) {
+  // the paper link shows where a newsroom key exists OR the archive has issues
+  let showPaper = !!process.env.ANTHROPIC_API_KEY;
+  if (!showPaper) {
+    try {
+      showPaper = (await pool.query(`SELECT 1 FROM papers LIMIT 1`)).rows.length > 0;
+    } catch {
+      showPaper = false;
+    }
+  }
   const item = (href: string, label: string, key: "timeline" | "stories" | "paper") => (
     <Link
       href={href}
@@ -27,8 +37,7 @@ export default function AppNav({ active }: { active?: "timeline" | "stories" | "
         <nav className="ml-auto flex items-center gap-1">
           {item("/", "⏱ Timeline", "timeline")}
           {item("/stories", "📖 Stories", "stories")}
-          {/* server-rendered: the paper only exists where a newsroom key does */}
-          {!!process.env.ANTHROPIC_API_KEY && item("/paper", "📰 The Paper", "paper")}
+          {showPaper && item("/paper", "📰 The Paper", "paper")}
         </nav>
       </div>
     </header>

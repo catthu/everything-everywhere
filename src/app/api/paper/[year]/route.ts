@@ -21,7 +21,7 @@ export async function GET(
   _req: Request,
   { params }: { params: Promise<{ year: string }> },
 ) {
-  if (!paperEnabled()) return NextResponse.json({ error: "No newsroom here" }, { status: 404 });
+  // archive mode: reading cached issues needs no key — only generation does
   const { year: ys } = await params;
   const year = parseYear(ys);
   if (year == null) return NextResponse.json({ error: "Bad year" }, { status: 400 });

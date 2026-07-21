@@ -28,7 +28,6 @@ export async function generateMetadata(
 }
 
 export default async function PaperPage({ params }: { params: Promise<{ year: string }> }) {
-  if (!paperEnabled()) notFound();
   const { year: ys } = await params;
   const year = parseYear(ys);
   if (year == null) notFound();
@@ -57,7 +56,23 @@ export default async function PaperPage({ params }: { params: Promise<{ year: st
           Other editions
         </Link>
       </div>
-      {issue ? <PaperFrontPage issue={issue} image={image} /> : <PaperPress year={year} />}
+      {issue ? (
+        <PaperFrontPage issue={issue} image={image} />
+      ) : paperEnabled() ? (
+        // a newsroom exists: run the presses for this fresh date
+        <PaperPress year={year} />
+      ) : (
+        // archive mode (no key): cached issues only — this one was never printed
+        <div className="mx-auto max-w-5xl bg-[#f5f0e4] px-8 py-24 text-center text-[#161310] shadow-2xl [font-family:Georgia,'Times_New_Roman',serif]">
+          <h1 className="text-3xl font-black [font-variant:small-caps]">
+            No Edition Survives for {formatYear(year)}
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-sm italic text-black/70">
+            Our archivists find no issue of that date. The editions that made it into the
+            morgue are in the <Link href="/paper" className="underline">archive</Link>.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
