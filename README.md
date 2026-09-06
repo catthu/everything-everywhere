@@ -149,7 +149,7 @@ cp .env.example .env.local # then edit the values (see below)
 createdb whole_history     # a local Postgres database
 npm install
 npm run seed               # populates the DB — ~460 events, threads, polities, stories
-npm run dev                # → http://localhost:3000
+npm run dev                # → http://localhost:3800 (port registry: dotfiles/PORTS.md)
 ```
 
 `npm run seed` is fully **offline and self-contained**: the event images and
